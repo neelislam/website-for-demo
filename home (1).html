@@ -1,0 +1,2967 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alokito Quran</title>
+<style>
+  :root {
+    --font: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    --arabic: Georgia, "Times New Roman", serif;
+    --ink: #14203a;
+    --muted: #5b6b85;
+    --soft: #e9eefa;
+    --paper: #f6f8fc;
+    --card: #ffffff;
+    --cedar: #0b2a5b;
+    --jade: #2f6fed;
+    --gold: #c8953b;
+    --clay: #b86645;
+    --line: rgba(20, 32, 58, 0.13);
+    --shadow: 0 18px 48px rgba(13, 24, 48, 0.11);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--font);
+    background:
+      linear-gradient(90deg, rgba(11, 42, 91, 0.045) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(11, 42, 91, 0.045) 1px, transparent 1px),
+      linear-gradient(145deg, #f7f0e3 0%, #e9eefa 50%, #fffaf0 100%);
+    background-size: 32px 32px, 32px 32px, auto;
+  }
+
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  .app {
+    width: min(100%, 1240px);
+    margin: 0 auto;
+    padding: 16px 16px 28px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 68px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--cedar), var(--jade));
+    box-shadow: 0 12px 24px rgba(11, 42, 91, 0.22);
+    overflow: hidden;
+  }
+
+  .brand-mark svg {
+    width: 31px;
+    height: 31px;
+  }
+
+  .brand-name {
+    display: block;
+    color: var(--cedar);
+    font-family: var(--arabic);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .brand-sub {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .language-select,
+  .ghost-btn,
+  .primary-btn,
+  .icon-btn {
+    min-height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0 13px;
+    color: var(--cedar);
+    background: rgba(255, 255, 255, 0.78);
+    font-weight: 900;
+  }
+
+  .primary-btn {
+    color: #fff;
+    border-color: var(--cedar);
+    background: linear-gradient(135deg, var(--cedar), var(--jade));
+    box-shadow: 0 10px 22px rgba(11, 42, 91, 0.18);
+  }
+
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    padding: 0;
+  }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+    gap: 18px;
+    align-items: stretch;
+    border: 1px solid rgba(11, 42, 91, 0.13);
+    border-radius: 18px;
+    background:
+      linear-gradient(115deg, rgba(13, 24, 48, 0.94), rgba(11, 42, 91, 0.82) 52%, rgba(184, 102, 69, 0.34)),
+      url("https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    box-shadow: var(--shadow);
+  }
+
+  .hero-main {
+    min-height: 250px;
+    padding: 28px;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #f8d58b;
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .kicker::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  h1 {
+    max-width: 720px;
+    margin: 12px 0 0;
+    font-family: var(--arabic);
+    font-size: clamp(36px, 5vw, 62px);
+    line-height: 1.02;
+    letter-spacing: 0;
+  }
+
+  .hero-text {
+    max-width: 650px;
+    margin: 14px 0 0;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.7;
+  }
+
+  .quick-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .stat-pill {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 900;
+    backdrop-filter: blur(12px);
+  }
+
+  .next-prayer {
+    display: grid;
+    align-content: center;
+    gap: 13px;
+    min-height: 250px;
+    padding: 22px;
+    background: rgba(13, 24, 48, 0.42);
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+  }
+
+  .next-label {
+    color: rgba(255, 255, 255, 0.66);
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .next-name {
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  .next-time {
+    font-family: var(--arabic);
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1;
+    color: #f8d58b;
+  }
+
+  .hero-suggestions {
+    min-height: 180px;
+  }
+
+  .suggestion-card {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    width: 100%;
+    min-height: 142px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.09);
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .28s ease, opacity .28s ease, background .2s ease, border-color .2s ease;
+  }
+
+  .suggestion-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(248, 213, 139, 0.5);
+    background: rgba(248, 213, 139, 0.13);
+  }
+
+  .suggestion-card.is-changing {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+
+  .suggestion-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 9px;
+    background: rgba(248, 213, 139, 0.16);
+    font-size: 24px;
+  }
+
+  .suggestion-title {
+    display: block;
+    min-height: 28px;
+    color: #f8d58b;
+    font-family: var(--arabic);
+    font-size: 25px;
+    font-weight: 900;
+  }
+
+  .suggestion-caption {
+    display: block;
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .suggestion-type {
+    display: inline-flex;
+    margin-bottom: 8px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: rgba(248, 213, 139, 0.13);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .typing-caret {
+    display: inline-block;
+    width: 2px;
+    height: .95em;
+    margin-left: 3px;
+    background: #f8d58b;
+    vertical-align: -2px;
+    animation: caretBlink .9s steps(1) infinite;
+  }
+
+  @keyframes caretBlink {
+    50% { opacity: 0; }
+  }
+
+  .hero-slider-dots {
+    display: flex;
+    gap: 7px;
+    margin-top: 12px;
+  }
+
+  .hero-slider-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.26);
+    transition: width .25s ease, background .25s ease;
+  }
+
+  .hero-slider-dots span.active {
+    width: 24px;
+    background: #f8d58b;
+  }
+
+  .feature-nav {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .feature-nav .feature-tab {
+    grid-column: span 2;
+  }
+
+  .feature-nav .feature-tab:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .feature-nav .feature-tab:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+
+  .feature-tab {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    min-height: 78px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.82);
+    padding: 13px;
+    text-align: left;
+    color: var(--ink);
+    box-shadow: 0 10px 24px rgba(13, 24, 48, 0.05);
+  }
+
+  .feature-tab.active {
+    border-color: rgba(200, 149, 59, 0.56);
+    background: #fff8e8;
+    box-shadow: 0 16px 34px rgba(13, 24, 48, 0.11);
+  }
+
+  .feature-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 9px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--cedar), var(--jade));
+  }
+
+  .feature-icon svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .feature-title {
+    display: block;
+    color: var(--cedar);
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  .feature-caption {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .panel {
+    display: none;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .panel.active {
+    display: block;
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .panel-title {
+    margin: 0;
+    color: var(--cedar);
+    font-family: var(--arabic);
+    font-size: 26px;
+    line-height: 1.1;
+  }
+
+  .panel-subtitle {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .search-box {
+    min-width: min(100%, 360px);
+    min-height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0 12px;
+    color: var(--ink);
+    background: #fff;
+    font-weight: 800;
+    outline: none;
+  }
+
+  .select-box,
+  .small-input {
+    min-height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0 11px;
+    color: var(--cedar);
+    background: #fff;
+    font-weight: 900;
+    outline: none;
+  }
+
+  .small-input {
+    width: 92px;
+  }
+
+  .panel-body {
+    padding: 16px;
+  }
+
+  .surah-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    max-height: 590px;
+    overflow: auto;
+    padding-right: 4px;
+  }
+
+  .surah-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 11px;
+    min-height: 112px;
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    color: inherit;
+    text-decoration: none;
+    background: linear-gradient(180deg, #fff, #f6f8fc);
+    transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+  }
+
+  .surah-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(200, 149, 59, 0.55);
+    box-shadow: 0 14px 28px rgba(13, 24, 48, 0.10);
+  }
+
+  .surah-number {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--cedar), var(--jade));
+    font-family: var(--arabic);
+    font-weight: 900;
+  }
+
+  .surah-name {
+    display: block;
+    min-width: 0;
+    color: var(--cedar);
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  .arabic-name {
+    display: block;
+    margin-top: 3px;
+    color: var(--clay);
+    direction: rtl;
+    font-family: var(--arabic);
+    font-size: 22px;
+    font-weight: 900;
+  }
+
+  .meta {
+    display: block;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .status,
+  .empty {
+    display: grid;
+    place-items: center;
+    min-height: 170px;
+    border: 1px dashed rgba(11, 42, 91, 0.20);
+    border-radius: 14px;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.72);
+    padding: 12px;
+    text-align: center;
+  }
+
+  .hadith-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .side-card,
+  .prayer-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    padding: 14px;
+  }
+
+  .side-card h3,
+  .prayer-card h3 {
+    margin: 0 0 10px;
+    color: var(--cedar);
+    font-size: 16px;
+  }
+
+  .form-stack {
+    display: grid;
+    gap: 9px;
+  }
+
+  .hint {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+
+  .dua-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .dua-list {
+    display: grid;
+    gap: 12px;
+    max-height: 640px;
+    overflow: auto;
+    padding-right: 4px;
+  }
+
+  .dua-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: linear-gradient(180deg, #fff, #f6f8fc);
+    padding: 16px;
+  }
+
+  .dua-card h3 {
+    margin: 0 0 10px;
+    color: var(--cedar);
+    font-size: 18px;
+  }
+
+  .names-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    max-height: 620px;
+    overflow: auto;
+    padding-right: 4px;
+  }
+
+  .name-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 132px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: linear-gradient(180deg, #fff, #f6f8fc);
+    padding: 12px;
+    box-shadow: 0 8px 18px rgba(13, 24, 48, 0.06);
+  }
+
+  .name-card::after {
+    content: "";
+    position: absolute;
+    inset: auto -24px -34px auto;
+    width: 94px;
+    height: 94px;
+    border-radius: 999px;
+    background: rgba(47, 111, 237, 0.08);
+  }
+
+  .name-number {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: rgba(47, 111, 237, 0.1);
+    color: #fff;
+    font-weight: 900;
+  }
+
+  .allah-name-ar {
+    margin: 8px 0 6px;
+    color: var(--cedar);
+    font-family: var(--arabic);
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.2;
+    text-align: right;
+  }
+
+  .name-meaning {
+    color: #14203a;
+    font-size: 15px;
+    font-weight: 900;
+  }
+
+  .name-meaning-bn {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .dua-translation {
+    margin-top: 12px;
+    color: #14203a;
+    line-height: 1.65;
+  }
+
+  .dua-translation strong {
+    color: var(--cedar);
+  }
+
+  .hadith-list {
+    display: grid;
+    gap: 12px;
+    max-height: 640px;
+    overflow: auto;
+    padding-right: 4px;
+  }
+
+  .hadith-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: linear-gradient(180deg, #fff, #f6f8fc);
+    padding: 16px;
+  }
+
+  .hadith-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .soft-pill {
+    border-radius: 999px;
+    color: var(--cedar);
+    background: var(--soft);
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .arabic-text {
+    direction: rtl;
+    color: var(--cedar);
+    font-family: var(--arabic);
+    font-size: 24px;
+    line-height: 1.9;
+    text-align: right;
+  }
+
+  .english-text,
+  .bangla-text {
+    margin-top: 12px;
+    color: #14203a;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .dua-source {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .prayer-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .time-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: linear-gradient(180deg, #fff, #f6f8fc);
+    padding: 14px;
+  }
+
+  .time-name {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .time-value {
+    margin-top: 8px;
+    color: var(--cedar);
+    font-family: var(--arabic);
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .time-24 {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .prayer-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .table-wrap {
+    max-height: 420px;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  .data-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid rgba(20, 32, 58, 0.10);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .data-table th {
+    position: sticky;
+    top: 0;
+    color: var(--cedar);
+    background: #f4eee2;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+
+  .prayer-widget {
+    display: grid;
+    justify-items: center;
+    gap: 9px;
+    padding: 18px 10px 8px;
+    text-align: center;
+  }
+  .city-row { display: inline-flex; align-items: center; gap: 8px; }
+  .pin-icon { color: var(--cedar); font-size: 20px; line-height: 1; }
+  .city-input {
+    width: min(220px, 58vw);
+    min-height: 34px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    padding: 0 12px;
+    font-weight: 900;
+    outline: none;
+  }
+  .round-action {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--cedar);
+    background: #e9eefa;
+    font-weight: 900;
+  }
+  .date-line, .hijri-line, .current-prayer-line {
+    color: #14203a;
+    font-family: var(--arabic);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .hijri-line { color: #2f6fed; font-weight: 900; }
+  .live-clock {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 9px;
+    color: #2f6fed;
+    font-family: var(--arabic);
+    font-size: clamp(48px, 9vw, 74px);
+    font-weight: 900;
+    line-height: 1;
+  }
+  .clock-period { color: var(--muted); font-family: var(--font); font-size: 18px; font-weight: 800; }
+  .prayer-note {
+    border-radius: 7px;
+    background: #e9eefa;
+    color: #1d4fb0;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .meal-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 2px; }
+  .meal-pill {
+    border: 0;
+    border-radius: 7px;
+    color: #fff;
+    background: #2f6fed;
+    padding: 10px 16px;
+    font-weight: 900;
+    box-shadow: 0 10px 20px rgba(47, 111, 237, 0.14);
+  }
+  .prayer-grid { margin-top: 10px; }
+  .time-card {
+    display: grid;
+    justify-items: center;
+    gap: 7px;
+    min-height: 120px;
+    border-radius: 4px;
+    background: #fafafa;
+  }
+  .time-card.past {
+    opacity: 0.45;
+    filter: grayscale(0.25);
+    background: #f1f1ef;
+    border-color: #e1ded5;
+  }
+  .time-card.past .time-icon,
+  .time-card.past .time-name,
+  .time-card.past .time-value,
+  .time-card.past .time-24 {
+    color: #8d9691;
+  }
+  .time-card.active { opacity: 1; filter: none; color: #fff; background: #2f6fed; border-color: #2f6fed; }
+  .time-card.active .time-name, .time-card.active .time-value, .time-card.active .time-24, .time-card.active .time-icon { color: #fff; }
+  .time-icon { color: var(--gold); font-size: 25px; line-height: 1; }
+  .time-name { text-transform: none; color: #9aa6a1; }
+  .time-value { margin-top: 0; color: #14203a; font-size: 22px; }
+  .time-24 { margin-top: 0; }
+  @media (max-width: 1000px) {
+    .hero,
+    .hadith-layout,
+    .prayer-tools {
+      grid-template-columns: 1fr;
+    }
+
+    .feature-nav {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .feature-nav .feature-tab,
+    .feature-nav .feature-tab:nth-child(4),
+    .feature-nav .feature-tab:nth-child(5) {
+      grid-column: auto;
+    }
+
+    .next-prayer {
+      border-left: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .surah-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .prayer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Modern home-page visual refresh */
+  :root {
+    --ink: #14203a;
+    --muted: #5b6b85;
+    --soft: #e9eefa;
+    --paper: #f6f8fc;
+    --card: #ffffff;
+    --cedar: #0b2a5b;
+    --jade: #2f6fed;
+    --mint: #e9eefa;
+    --gold: #d8a33f;
+    --amber: #ffe2a3;
+    --rose: #c76558;
+    --sky: #ddecff;
+    --line: rgba(20, 32, 58, 0.12);
+    --shadow: 0 24px 70px rgba(13, 24, 48, 0.14);
+    --shadow-soft: 0 14px 34px rgba(13, 24, 48, 0.09);
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 14% 10%, rgba(255, 216, 145, 0.35), transparent 28%),
+      radial-gradient(circle at 90% 0%, rgba(79, 142, 247, 0.28), transparent 26%),
+      linear-gradient(90deg, rgba(11, 42, 91, 0.045) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(11, 42, 91, 0.045) 1px, transparent 1px),
+      linear-gradient(145deg, #fffaf0 0%, #eef8f3 46%, #f7fbff 100%);
+    background-size: auto, auto, 34px 34px, 34px 34px, auto;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    min-height: 72px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(20, 32, 58, 0.10);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.76);
+    padding: 10px 12px;
+    box-shadow: 0 12px 34px rgba(13, 24, 48, 0.08);
+    backdrop-filter: blur(18px);
+  }
+
+  .brand {
+    gap: 14px;
+  }
+
+  .brand-mark {
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+    color: #fff;
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.16), transparent 38%),
+      linear-gradient(135deg, #0b2a5b 0%, #2f6fed 58%, #d8a33f 140%);
+    box-shadow: 0 16px 30px rgba(11, 42, 91, 0.24);
+  }
+
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(255, 226, 163, 0.24);
+    border-radius: 14px;
+    pointer-events: none;
+  }
+
+  .brand-mark svg {
+    width: 36px;
+    height: 36px;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.18));
+  }
+
+  .brand-name {
+    font-size: 27px;
+    letter-spacing: 0;
+  }
+
+  .brand-sub {
+    color: #5b6b85;
+    letter-spacing: .08em;
+  }
+
+  .language-select,
+  .ghost-btn,
+  .primary-btn,
+  .icon-btn,
+  .search-box,
+  .select-box,
+  .small-input {
+    border-radius: 12px;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+
+  .language-select:hover,
+  .ghost-btn:hover,
+  .primary-btn:hover,
+  .icon-btn:hover,
+  .feature-tab:hover,
+  .surah-card:hover,
+  .dua-card:hover,
+  .hadith-card:hover,
+  .name-card:hover,
+  .time-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .ghost-btn,
+  .language-select {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 18px rgba(13, 24, 48, 0.05);
+  }
+
+  .primary-btn {
+    border: 0;
+    background: linear-gradient(135deg, #0b2a5b, #2f6fed 72%, #4f8ef7);
+    box-shadow: 0 14px 28px rgba(11, 42, 91, 0.20);
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    background:
+      linear-gradient(115deg, rgba(13, 24, 48, 0.95), rgba(11, 42, 91, 0.84) 47%, rgba(199, 101, 88, 0.42)),
+      linear-gradient(180deg, rgba(255, 226, 163, 0.12), rgba(255, 255, 255, 0)),
+      url("https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 30px 80px rgba(13, 24, 48, 0.22);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(90deg, #000, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-main {
+    position: relative;
+    min-height: 315px;
+    padding: 38px;
+  }
+
+  .kicker {
+    color: var(--amber);
+    letter-spacing: .08em;
+  }
+
+  h1 {
+    max-width: 780px;
+    text-wrap: balance;
+    text-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+  }
+
+  .hero-text {
+    max-width: 700px;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 16px;
+  }
+
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    border-color: rgba(255, 226, 163, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .stat-pill::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--amber);
+  }
+
+  .next-prayer {
+    position: relative;
+    margin: 14px 14px 14px 0;
+    min-height: auto;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    background: rgba(13, 24, 48, 0.52);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+
+  .suggestion-card {
+    border-radius: 18px;
+    background:
+      linear-gradient(135deg, rgba(255, 226, 163, 0.16), rgba(255, 255, 255, 0.06)),
+      rgba(255, 255, 255, 0.08);
+  }
+
+  .suggestion-icon {
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255, 226, 163, 0.26), rgba(47, 111, 237, 0.24));
+  }
+
+  .feature-nav {
+    gap: 14px;
+    margin: 18px 0;
+  }
+
+  .feature-tab {
+    position: relative;
+    overflow: hidden;
+    min-height: 86px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .feature-tab::after {
+    content: "";
+    position: absolute;
+    inset: auto 14px 0 14px;
+    height: 3px;
+    border-radius: 999px 999px 0 0;
+    background: transparent;
+    transition: background .18s ease;
+  }
+
+  .feature-tab.active {
+    border-color: rgba(216, 163, 63, 0.66);
+    background:
+      linear-gradient(135deg, rgba(255, 226, 163, 0.38), rgba(255, 255, 255, 0.9)),
+      #fff;
+  }
+
+  .feature-tab.active::after {
+    background: linear-gradient(90deg, var(--gold), var(--jade));
+  }
+
+  .feature-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.32), transparent 36%),
+      linear-gradient(135deg, #0b2a5b, #2f6fed);
+    box-shadow: 0 12px 22px rgba(11, 42, 91, 0.18);
+  }
+
+  .feature-tab:nth-child(2) .feature-icon {
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.30), transparent 36%),
+      linear-gradient(135deg, #1d4fb0, #2f6fed);
+  }
+
+  .feature-tab:nth-child(3) .feature-icon {
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.30), transparent 36%),
+      linear-gradient(135deg, #0b2a5b, #d8a33f);
+  }
+
+  .feature-tab:nth-child(4) .feature-icon {
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.30), transparent 36%),
+      linear-gradient(135deg, #2f6fed, #c76558);
+  }
+
+  .feature-tab:nth-child(5) .feature-icon {
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.30), transparent 36%),
+      linear-gradient(135deg, #4a5fc1, #2f6fed);
+  }
+
+  .panel {
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+  }
+
+  .panel-head {
+    padding: 20px;
+    background:
+      linear-gradient(90deg, rgba(233, 238, 250, 0.70), rgba(255, 248, 235, 0.82)),
+      rgba(255, 255, 255, 0.72);
+  }
+
+  .panel-title {
+    font-size: 30px;
+  }
+
+  .panel-body {
+    padding: 20px;
+  }
+
+  .surah-card,
+  .hadith-card,
+  .dua-card,
+  .name-card,
+  .side-card,
+  .prayer-card,
+  .table-wrap {
+    border-radius: 18px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 248, 235, 0.72));
+    box-shadow: 0 12px 26px rgba(13, 24, 48, 0.06);
+  }
+
+  .surah-card,
+  .hadith-card,
+  .dua-card,
+  .name-card,
+  .time-card {
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+
+  .surah-card:hover,
+  .hadith-card:hover,
+  .dua-card:hover,
+  .name-card:hover,
+  .time-card:hover {
+    border-color: rgba(47, 111, 237, 0.28);
+    box-shadow: 0 18px 38px rgba(13, 24, 48, 0.11);
+  }
+
+  .surah-number,
+  .name-number {
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.28), transparent 36%),
+      linear-gradient(135deg, var(--cedar), var(--jade));
+  }
+
+  .arabic-name,
+  .suggestion-title,
+  .next-time {
+    color: var(--amber);
+  }
+
+  .arabic-text {
+    color: #0b2a5b;
+  }
+
+  .soft-pill {
+    background: linear-gradient(135deg, var(--mint), #f6f8fc);
+  }
+
+  .prayer-widget {
+    border-radius: 20px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255, 226, 163, 0.30), transparent 34%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0));
+  }
+
+  .city-input {
+    border-radius: 0;
+  }
+
+  .live-clock {
+    color: #2f6fed;
+    text-shadow: 0 12px 28px rgba(47, 111, 237, 0.12);
+  }
+
+  .prayer-note {
+    border: 1px solid rgba(47, 111, 237, 0.12);
+    background: #e9eefa;
+  }
+
+  .meal-pill {
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2f6fed, #1d4fb0);
+  }
+
+  .time-card {
+    border-radius: 16px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 251, 255, 0.9));
+  }
+
+  .time-card.active {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255, 226, 163, 0.28), transparent 42%),
+      linear-gradient(135deg, #2f6fed, #4f8ef7);
+  }
+
+  .time-card.past {
+    opacity: 0.42;
+  }
+
+  .status,
+  .empty {
+    border-radius: 18px;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.80), rgba(233, 238, 250, 0.42));
+  }
+
+  @media (max-width: 1000px) {
+    .next-prayer {
+      margin: 0 14px 14px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .app {
+      padding: 10px;
+    }
+
+    .topbar {
+      position: static;
+      border-radius: 16px;
+    }
+
+    .topbar,
+    .panel-head {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .top-actions,
+    .toolbar {
+      width: 100%;
+    }
+
+    .language-select,
+    .ghost-btn,
+    .primary-btn,
+    .select-box,
+    .search-box {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .feature-nav {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-main {
+      min-height: 220px;
+      padding: 20px;
+    }
+
+    .next-prayer {
+      margin: 0;
+      border-radius: 0 0 22px 22px;
+    }
+
+    .surah-grid,
+    .prayer-grid {
+      grid-template-columns: 1fr;
+      max-height: none;
+    }
+  }
+
+  /* Alokito Quran purple brand theme */
+  :root {
+    --ink: #14203a;
+    --muted: #5b6b85;
+    --soft: #e9eefa;
+    --paper: #f6f8fc;
+    --card: #ffffff;
+    --cedar: #0b2a5b;
+    --jade: #2f6fed;
+    --mint: #e9eefa;
+    --gold: #f2b84b;
+    --amber: #ffd98a;
+    --rose: #d66a7a;
+    --sky: #dbe7ff;
+    --line: rgba(20, 32, 58, 0.12);
+    --shadow: 0 24px 70px rgba(11, 42, 91, 0.14);
+    --shadow-soft: 0 14px 34px rgba(11, 42, 91, 0.09);
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 8% 8%, rgba(242, 184, 75, 0.32), transparent 26%),
+      radial-gradient(circle at 88% 10%, rgba(47, 111, 237, 0.20), transparent 28%),
+      linear-gradient(90deg, rgba(11, 42, 91, 0.045) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(11, 42, 91, 0.045) 1px, transparent 1px),
+      linear-gradient(145deg, #fff8ea 0%, #e9eefa 46%, #fff2f3 100%);
+    background-size: auto, auto, 34px 34px, 34px 34px, auto;
+  }
+
+  .brand-mark,
+  .primary-btn,
+  .surah-number,
+  .name-number,
+  .meal-pill {
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.28), transparent 36%),
+      linear-gradient(135deg, #0b2a5b, #2f6fed 72%, #d66a7a);
+    box-shadow: 0 14px 28px rgba(29, 79, 176, 0.20);
+  }
+
+  .brand-mark::after {
+    border-color: rgba(255, 217, 138, 0.28);
+  }
+
+  .hero {
+    background:
+      linear-gradient(115deg, rgba(11, 42, 91, 0.96), rgba(29, 79, 176, 0.86) 48%, rgba(214, 106, 122, 0.48)),
+      linear-gradient(180deg, rgba(255, 217, 138, 0.12), rgba(255, 255, 255, 0)),
+      url("https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 30px 80px rgba(11, 42, 91, 0.22);
+  }
+
+  .feature-icon,
+  .feature-tab:nth-child(2) .feature-icon,
+  .feature-tab:nth-child(3) .feature-icon,
+  .feature-tab:nth-child(4) .feature-icon,
+  .feature-tab:nth-child(5) .feature-icon {
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.32), transparent 36%),
+      linear-gradient(135deg, #0b2a5b, #2f6fed 72%, #d66a7a);
+    box-shadow: 0 12px 22px rgba(29, 79, 176, 0.18);
+  }
+
+  .feature-tab.active,
+  .panel-head {
+    background:
+      linear-gradient(135deg, rgba(255, 217, 138, 0.34), rgba(255, 255, 255, 0.92)),
+      #fff;
+  }
+
+  .feature-tab.active {
+    border-color: rgba(242, 184, 75, 0.66);
+  }
+
+  .feature-tab.active::after {
+    background: linear-gradient(90deg, var(--gold), var(--rose), var(--jade));
+  }
+
+  .live-clock {
+    color: #2f6fed;
+    text-shadow: 0 12px 28px rgba(47, 111, 237, 0.12);
+  }
+
+  .prayer-note {
+    border-color: rgba(47, 111, 237, 0.12);
+    background: #e9eefa;
+    color: #1d4fb0;
+  }
+
+  .time-card.active {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255, 217, 138, 0.30), transparent 42%),
+      linear-gradient(135deg, #1d4fb0, #2f6fed);
+    border-color: #2f6fed;
+  }
+
+  .soft-pill {
+    background: linear-gradient(135deg, #e9eefa, #f6f8fc);
+  }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <a class="brand" href="home (1).html" aria-label="Alokito Quran home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M11 50h42v6H11v-6Z" fill="currentColor"/>
+          <path d="M18 50V31c0-8 6-15 14-15s14 7 14 15v19H18Z" fill="currentColor" opacity=".86"/>
+          <path d="M24 50V34c0-5 3-9 8-9s8 4 8 9v16H24Z" fill="#ffe2a3"/>
+          <path d="M49 20c0 5-4 9-9 9 3-2 5-5 5-9s-2-7-5-9c5 0 9 4 9 9Z" fill="#ffe2a3"/>
+          <path d="M18 16V9M14 12h8M46 50V23M42 27h8" stroke="#ffe2a3" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">Alokito Quran</span>
+        <span class="brand-sub" data-i18n="brandSub">Quran, Hadith and Prayer</span>
+      </span>
+    </a>
+    <div class="top-actions">
+      <select class="language-select" id="languageSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="bn">বাংলা</option>
+      </select>
+      <button class="ghost-btn" id="unsubBtn" onclick="unsubscribe()" data-i18n="unsubscribe">Unsubscribe</button>
+      <button class="ghost-btn" onclick="logout()" data-i18n="logout">Logout</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <div class="kicker" data-i18n="eyebrow">Daily Islamic Companion</div>
+      <h1 data-i18n="heroTitle">Your daily space for Quran, Hadith, Dua, and prayer.</h1>
+      <p class="hero-text" data-i18n="heroText">A calm Islamic companion for Quran reading, Bangla Hadith meanings, 100+ Duas, Allah’s names, and Bangladesh prayer times.</p>
+      <div class="quick-stats">
+        <span class="stat-pill" id="resultCount">Loading Quran...</span>
+        <span class="stat-pill">7 Hadith collections</span>
+        <span class="stat-pill">Bangladesh prayer time</span>
+        <span class="stat-pill">100+ Duas</span>
+      </div>
+    </div>
+    <aside class="next-prayer">
+      <div class="next-label" data-i18n="suggestionLabel">Suggested for you</div>
+      <div class="next-name" data-i18n="suggestionTitle">Auto suggestions for peaceful reading.</div>
+      <div class="hero-suggestions">
+        <button class="suggestion-card" id="heroSuggestionCard" type="button">
+          <span class="suggestion-icon" id="heroSuggestionIcon" aria-hidden="true">🤲</span>
+          <span>
+            <span class="suggestion-type" id="heroSuggestionType">Dua</span>
+            <span class="suggestion-title"><span id="heroSuggestionTitle">Before sleeping</span><span class="typing-caret" aria-hidden="true"></span></span>
+            <span class="suggestion-caption" id="heroSuggestionCaption">A short supplication to read today</span>
+          </span>
+        </button>
+        <div class="hero-slider-dots" id="heroSuggestionDots" aria-hidden="true"><span class="active"></span><span></span><span></span></div>
+      </div>
+    </aside>
+  </section>
+
+  <nav class="feature-nav" aria-label="Main features">
+    <button class="feature-tab active" data-main-tab="quranPanel">
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M13 14h27a9 9 0 0 1 9 9v29H21a8 8 0 0 0-8 8V14Z" fill="currentColor"/><path d="M21 14h26a6 6 0 0 1 6 6v32h-4V23a9 9 0 0 0-9-9H21Z" fill="#ffe2a3" opacity=".55"/><path d="M23 25h16M23 34h19M23 43h12" stroke="#ffe2a3" stroke-width="4" stroke-linecap="round"/></svg>
+      </span>
+      <span><span class="feature-title" data-i18n="quranTabTitle">Full Quran</span><span class="feature-caption" data-i18n="quranTabCaption">Search and open Surahs</span></span>
+    </button>
+    <button class="feature-tab" data-main-tab="hadithPanel">
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 10h33a6 6 0 0 1 6 6v38H20a11 11 0 0 1-11-11V17a7 7 0 0 1 7-7Z" fill="currentColor"/><path d="M20 45h35" stroke="#ffe2a3" stroke-width="4" stroke-linecap="round"/><path d="M25 23h20M25 32h15" stroke="#ffe2a3" stroke-width="4" stroke-linecap="round"/><path d="M16 11v35" stroke="#fff" stroke-opacity=".22" stroke-width="3"/></svg>
+      </span>
+      <span><span class="feature-title" data-i18n="hadithTabTitle">Hadith</span><span class="feature-caption" data-i18n="hadithTabCaption">Arabic and Bangla</span></span>
+    </button>
+    <button class="feature-tab" data-main-tab="prayerPanel">
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M12 49h40v7H12v-7Z" fill="currentColor"/><path d="M19 49V31c0-8 6-15 14-15s14 7 14 15v18H19Z" fill="currentColor" opacity=".88"/><path d="M25 49V35c0-5 3-9 8-9s8 4 8 9v14H25Z" fill="#ffe2a3"/><path d="M44 13c0 5-4 9-9 9 3-2 5-5 5-9s-2-7-5-9c5 0 9 4 9 9Z" fill="#ffe2a3"/></svg>
+      </span>
+      <span><span class="feature-title" data-i18n="prayerTabTitle">Prayer Time</span><span class="feature-caption" data-i18n="prayerTabCaption">BD, AM/PM format</span></span>
+    </button>
+    <button class="feature-tab" data-main-tab="duaPanel">
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M21 31c0-7 4-13 11-18 7 5 11 11 11 18v8H21v-8Z" fill="currentColor"/><path d="M18 35c-5 2-7 7-5 13 7-1 12-5 14-12M46 35c5 2 7 7 5 13-7-1-12-5-14-12" stroke="#ffe2a3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 39h14" stroke="#ffe2a3" stroke-width="5" stroke-linecap="round"/></svg>
+      </span>
+      <span><span class="feature-title" data-i18n="duaTabTitle">Duas</span><span class="feature-caption" data-i18n="duaTabCaption">Arabic, English, Bangla</span></span>
+    </button>
+    <button class="feature-tab" data-main-tab="namesPanel">
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M32 7 43 21l16 4-10 13 1 17-18-7-18 7 1-17L5 25l16-4L32 7Z" fill="currentColor"/><circle cx="32" cy="32" r="12" fill="#ffe2a3"/><path d="M25 33c4 4 10 4 14 0" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+      </span>
+      <span><span class="feature-title" data-i18n="namesTabTitle">99 Names</span><span class="feature-caption" data-i18n="namesTabCaption">Allah’s names and meanings</span></span>
+    </button>
+  </nav>
+
+  <section class="panel active" id="quranPanel">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title" data-i18n="quranTitle">Full Quran</h2>
+        <p class="panel-subtitle" data-i18n="quranSubtitle">Compact Surah library with Bengali meaning and Arabic names.</p>
+      </div>
+      <div class="toolbar">
+        <input class="search-box" id="surahSearch" type="search" placeholder="Search Surah name, meaning, number">
+      </div>
+    </div>
+    <div class="panel-body">
+      <section id="content" class="status">Loading surahs...</section>
+    </div>
+  </section>
+
+  <section class="panel" id="hadithPanel">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title" data-i18n="hadithTitle">Hadith Library</h2>
+        <p class="panel-subtitle" data-i18n="hadithSubtitle">Browse multiple Hadith in Arabic with Bangla meaning. Random now picks different books and pages.</p>
+      </div>
+      <div class="toolbar">
+        <button class="primary-btn" id="randomHadithBtn" data-i18n="randomHadithBtn">Random set</button>
+        <button class="ghost-btn" id="hadithSearchBtn" data-i18n="hadithSearchBtn">Search</button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="hadith-layout">
+        <aside class="side-card">
+          <h3 data-i18n="findHadithTitle">Find Hadith</h3>
+          <div class="form-stack">
+            <select class="select-box" id="hadithCollection"></select>
+            <input class="search-box" id="hadithQuery" type="search" placeholder="Search topic">
+            <div>
+              <input class="small-input" id="hadithPage" type="number" min="1" value="1" aria-label="Hadith page">
+              <input class="small-input" id="hadithLimit" type="number" min="1" max="20" value="6" aria-label="Hadith limit">
+            </div>
+            <button class="primary-btn" id="hadithBrowseBtn" data-i18n="browseHadithBtn">Browse collection</button>
+            <p class="hint" data-i18n="hadithHint">Tip: browse gives several Hadith at once, so users can keep reading naturally.</p>
+          </div>
+        </aside>
+        <section class="hadith-list" id="hadithResult">
+          <div class="status">Loading Hadith...</div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="panel" id="duaPanel">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title" data-i18n="duaTitle">Duas</h2>
+        <p class="panel-subtitle" data-i18n="duaSubtitle">Authentic daily duas with Arabic, English meaning, and Bangla meaning.</p>
+      </div>
+      <div class="toolbar">
+        <button class="primary-btn" id="randomDuaBtn" data-i18n="randomDuaBtn">Random dua</button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="dua-layout">
+        <aside class="side-card">
+          <h3 data-i18n="findDuaTitle">Find Dua</h3>
+          <div class="form-stack">
+            <select class="select-box" id="duaCategory" aria-label="Dua category"></select>
+            <input class="search-box" id="duaSearch" type="search" placeholder="Search dua">
+            <p class="hint" data-i18n="duaHint">Shows Arabic with English and Bangla meaning. More duas can be added safely without changing the Quran API.</p>
+          </div>
+        </aside>
+        <section class="dua-list" id="duaResult"></section>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="namesPanel">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title" data-i18n="namesTitle">99 Names of Allah</h2>
+        <p class="panel-subtitle" data-i18n="namesSubtitle">Arabic names with English and Bangla meanings.</p>
+      </div>
+      <div class="toolbar">
+        <input class="search-box" id="namesSearch" type="search" placeholder="Search names or meaning" data-i18n-placeholder="namesSearchPlaceholder">
+      </div>
+    </div>
+    <div class="panel-body">
+      <section class="names-grid" id="namesResult"></section>
+    </div>
+  </section>
+  <section class="panel" id="prayerPanel">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title" data-i18n="prayerTitle">Prayer Time</h2>
+        <p class="panel-subtitle" data-i18n="prayerSubtitle">Bangladesh prayer times in Asia/Dhaka timezone, API default calculation.</p>
+      </div>
+      <div class="toolbar">
+        <button class="primary-btn" id="prayerTodayBtn" data-i18n="todayBtn">Today</button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <input id="prayerLat" type="hidden" value="23.8103">
+      <input id="prayerLng" type="hidden" value="90.4125">
+      <input id="prayerTimezone" type="hidden" value="Asia/Dhaka">
+      <select id="prayerMethod" hidden><option value="">Default method</option></select>
+      <div class="prayer-widget">
+        <div class="date-line" id="prayerDateLine">--</div>
+        <div class="hijri-line" id="hijriDateLine">--</div>
+        <div class="live-clock" id="liveClock">--:-- <span class="clock-period">--</span></div>
+        <div class="prayer-note" data-i18n="prayerNote">Times are based on automatic calculation and may vary by 5-10 minutes (+/-).</div>
+        <div class="meal-row">
+          <button class="meal-pill" id="suhoorPill">Suhoor --:--</button>
+          <button class="meal-pill" id="iftarPill">Iftar --:--</button>
+        </div>
+      </div>
+      <section class="prayer-grid" id="prayerTodayResult">
+        <div class="status">Loading prayer times...</div>
+      </section>
+      <div class="prayer-tools">
+        <section class="prayer-card">
+          <h3 data-i18n="monthlyTitle">Monthly timetable</h3>
+          <div class="toolbar">
+            <select class="select-box" id="prayerMonth" aria-label="Month">
+              <option value="1">January</option>
+              <option value="2">February</option>
+              <option value="3">March</option>
+              <option value="4">April</option>
+              <option value="5">May</option>
+              <option value="6">June</option>
+              <option value="7">July</option>
+              <option value="8">August</option>
+              <option value="9">September</option>
+              <option value="10">October</option>
+              <option value="11">November</option>
+              <option value="12">December</option>
+            </select>
+            <input class="small-input" id="prayerYear" type="number" min="2020" aria-label="Year">
+            <button class="primary-btn" id="prayerMonthBtn" data-i18n="loadMonthBtn">Load month</button>
+          </div>
+          <div id="prayerMonthResult" style="margin-top: 12px;"></div>
+        </section>
+        <section class="prayer-card">
+          <h3 data-i18n="methodsRamadanTitle">Methods and Ramadan</h3>
+          <div class="toolbar">
+            <button class="ghost-btn" id="prayerMethodsBtn" data-i18n="loadMethodsBtn">Load methods</button>
+            <input class="small-input" id="ramadanYear" type="number" min="2020" aria-label="Ramadan year">
+            <button class="primary-btn" id="ramadanBtn" data-i18n="ramadanBtnText">Ramadan</button>
+          </div>
+          <div id="prayerMethodsResult" class="hint" style="margin-top: 12px;" data-i18n="methodsHint">Calculation methods appear here.</div>
+          <div id="ramadanResult" style="margin-top: 12px;"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const QURAN_DATA_URL = "https://cdn.jsdelivr.net/gh/saikothasan/quran-api@main/public/quran_bn.json";
+  const UMMAH_API_BASE = "https://ummahapi.com/api";
+  const content = document.getElementById("content");
+  const searchInput = document.getElementById("surahSearch");
+  const resultCount = document.getElementById("resultCount");
+  const languageSelect = document.getElementById("languageSelect");
+  const DEFAULT_COLLECTIONS = ["bukhari", "muslim", "abudawud", "tirmidhi", "ibnmajah", "nasai", "malik"];
+  const PRAYER_NAMES = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"];
+  let allSurahs = [];
+  let currentLang = localStorage.getItem("qbLang") || "en";
+
+  const SUBSCRIPTION_API_BASE = "https://androidcontentapp.xyz/AlokitoQuranSHA";
+
+  async function refreshSubscriptionStatus() {
+    const phone = localStorage.getItem("phone");
+    if (!phone) return null;
+    try {
+      const response = await fetch(`${SUBSCRIPTION_API_BASE}/check_subscription.php`, {
+        method: "POST",
+        body: new URLSearchParams({ user_mobile: phone })
+      });
+      const data = await response.json();
+      if (data.subscriptionStatus) localStorage.setItem("subscriptionStatus", data.subscriptionStatus);
+      if (data.subscriberId) localStorage.setItem("subscriberId", data.subscriberId);
+      if (data.statusCode) localStorage.setItem("subscriptionStatusCode", data.statusCode);
+      return data;
+    } catch (error) {
+      return null;
+    }
+  }
+  let heroSuggestionIndex = 0;
+  let heroSuggestionRound = 0;
+  let heroSuggestionTimer = null;
+  let heroTypingTimer = null;
+  let latestPrayerPayload = null;
+
+  const copy = {
+    en: {
+      brandSub: "Quran, Hadith and Prayer",
+      unsubscribe: "Unsubscribe",
+      logout: "Logout",
+      eyebrow: "Daily Islamic Companion",
+      heroTitle: "Your daily space for Quran, Hadith, Dua, and prayer.",
+      heroText: "A calm Islamic companion for Quran reading, Bangla Hadith meanings, 100+ Duas, Allah’s names, and Bangladesh prayer times.",
+      suggestionLabel: "Suggested for you",
+      suggestionTitle: "Auto suggestions for peaceful reading.",
+      suggestionDuaLabel: "Dua",
+      suggestionDuaCaption: "A short supplication to read today",
+      suggestionSurahLabel: "Surah",
+      suggestionSurahCaption: "Suggested Surah from the Quran list",
+      suggestionHadithLabel: "Hadith",
+      suggestionHadithTitle: "Actions are by intentions",
+      suggestionHadithCaption: "A reminder from the Hadith library",
+      searchPlaceholder: "Search Surah name, meaning, number",
+      loadingSurahs: "Loading surahs...",
+      noMatch: "No Surah matched your search.",
+      loadError: "Could not load the surah list.",
+      tryAgain: "Try again",
+      surah: "Surah",
+      surahs: "Surahs",
+      verses: "verses",
+      unavailable: "Unavailable",
+      quranTabTitle: "Full Quran",
+      quranTabCaption: "Search and open Surahs",
+      quranTitle: "Full Quran",
+      quranSubtitle: "Compact Surah library with Bengali meaning and Arabic names.",
+      hadithTabTitle: "Hadith",
+      hadithTabCaption: "Arabic and Bangla",
+      hadithTitle: "Hadith Library",
+      hadithSubtitle: "Browse multiple Hadith in Arabic with Bangla meaning. Random now picks different books and pages.",
+      randomHadithBtn: "Random set",
+      hadithSearchBtn: "Search",
+      findHadithTitle: "Find Hadith",
+      browseHadithBtn: "Browse collection",
+      hadithHint: "Tip: browse gives several Hadith at once, so users can keep reading naturally.",
+      prayerTabTitle: "Prayer Time",
+      prayerTabCaption: "BD, AM/PM format",
+      prayerTitle: "Prayer Time",
+      prayerSubtitle: "Bangladesh prayer times in Asia/Dhaka timezone, API default calculation.",
+      todayBtn: "Today",
+      prayerNote: "Times are based on automatic calculation and may vary by 5-10 minutes (+/-).",
+      monthlyTitle: "Monthly timetable",
+      loadMonthBtn: "Load month",
+      methodsRamadanTitle: "Methods and Ramadan",
+      loadMethodsBtn: "Load methods",
+      ramadanBtnText: "Ramadan",
+      methodsHint: "Calculation methods appear here.",
+      loadingPrayer: "Loading prayer times...",
+      prayerLoadError: "Could not load prayer times.",
+      tableDate: "Date",
+      tableSuhoorDhuhr: "Suhoor/Dhuhr",
+      tableIftarMaghrib: "Iftar/Maghrib",
+      duaTabTitle: "Duas",
+      duaTabCaption: "Arabic, English, Bangla",
+      duaTitle: "Duas",
+      duaSubtitle: "Authentic daily duas with Arabic, English meaning, and Bangla meaning.",
+      randomDuaBtn: "Random dua",
+      findDuaTitle: "Find Dua",
+      duaHint: "Shows Arabic with English and Bangla meaning. More duas can be added safely without changing the Quran API.",
+      duaSearchPlaceholder: "Search dua",
+      namesTabTitle: "99 Names",
+      namesTabCaption: "Allah’s names and meanings",
+      namesTitle: "99 Names of Allah",
+      namesSubtitle: "Arabic names with English and Bangla meanings.",
+      namesSearchPlaceholder: "Search names or meaning",
+      noNamesFound: "No name matched your search."
+    },
+    bn: {
+      brandSub: "কুরআন, হাদিস ও নামাজ",
+      unsubscribe: "আনসাবস্ক্রাইব",
+      logout: "লগআউট",
+      eyebrow: "দৈনিক ইসলামিক সঙ্গী",
+      heroTitle: "কুরআন, হাদিস, দোয়া ও নামাজের জন্য আপনার দৈনিক জায়গা।",
+      heroText: "কুরআন পড়া, বাংলা হাদিস অর্থ, ১০০+ দোয়া, আল্লাহর নাম এবং বাংলাদেশের নামাজের সময় এক জায়গায়।",
+      suggestionLabel: "আপনার জন্য প্রস্তাবনা",
+      suggestionTitle: "শান্ত পড়ার জন্য অটো প্রস্তাবনা।",
+      suggestionDuaLabel: "দোয়া",
+      suggestionDuaCaption: "আজ পড়ার জন্য একটি ছোট দোয়া",
+      suggestionSurahLabel: "সুরা",
+      suggestionSurahCaption: "কুরআন তালিকা থেকে প্রস্তাবিত সুরা",
+      suggestionHadithLabel: "হাদিস",
+      suggestionHadithTitle: "সব কাজ নিয়তের উপর নির্ভরশীল",
+      suggestionHadithCaption: "হাদিস লাইব্রেরি থেকে একটি স্মরণিকা",
+      searchPlaceholder: "সুরার নাম, অর্থ বা নম্বর দিয়ে খুঁজুন",
+      loadingSurahs: "সুরা লোড হচ্ছে...",
+      noMatch: "আপনার সার্চের সাথে কোনো সুরা মেলেনি।",
+      loadError: "সুরা তালিকা লোড করা যায়নি।",
+      tryAgain: "আবার চেষ্টা করুন",
+      surah: "সুরা",
+      surahs: "টি সুরা",
+      verses: "আয়াত",
+      unavailable: "পাওয়া যায়নি",
+      quranTabTitle: "সম্পূর্ণ কুরআন",
+      quranTabCaption: "সুরা খুঁজুন ও পড়ুন",
+      quranTitle: "সম্পূর্ণ কুরআন",
+      quranSubtitle: "বাংলা অর্থ ও আরবি নামসহ সুন্দর সুরা লাইব্রেরি।",
+      hadithTabTitle: "হাদিস",
+      hadithTabCaption: "আরবি ও বাংলা",
+      hadithTitle: "হাদিস লাইব্রেরি",
+      hadithSubtitle: "আরবি হাদিসের সাথে বাংলা অর্থ। Random এখন ভিন্ন বই ও পৃষ্ঠা থেকে দেখায়।",
+      randomHadithBtn: "যেকোনো হাদিস",
+      hadithSearchBtn: "খুঁজুন",
+      findHadithTitle: "হাদিস খুঁজুন",
+      browseHadithBtn: "কালেকশন দেখুন",
+      hadithHint: "টিপ: একসাথে কয়েকটি হাদিস দেখায়, তাই স্বাভাবিকভাবে পড়া যায়।",
+      prayerTabTitle: "নামাজের সময়",
+      prayerTabCaption: "বাংলাদেশ, AM/PM",
+      prayerTitle: "নামাজের সময়",
+      prayerSubtitle: "বাংলাদেশের নামাজের সময়, Asia/Dhaka টাইমজোন, API ডিফল্ট হিসাব।",
+      todayBtn: "আজ",
+      prayerNote: "সময়গুলি অটোম্যাটিক হিসাবের ভিত্তিতে, ৫-১০ মিনিট (+/-) হতে পারে।",
+      monthlyTitle: "মাসিক সময়সূচি",
+      loadMonthBtn: "মাস দেখুন",
+      methodsRamadanTitle: "পদ্ধতি ও রমজান",
+      loadMethodsBtn: "পদ্ধতি দেখুন",
+      ramadanBtnText: "রমজান",
+      methodsHint: "হিসাবের পদ্ধতিগুলি এখানে দেখা যাবে।",
+      loadingPrayer: "নামাজের সময় লোড হচ্ছে...",
+      prayerLoadError: "নামাজের সময় লোড করা যায়নি।",
+      tableDate: "তারিখ",
+      tableSuhoorDhuhr: "সাহরি/যোহর",
+      tableIftarMaghrib: "ইফতার/মাগরিব",
+      duaTabTitle: "দোয়া",
+      duaTabCaption: "আরবি, ইংরেজি, বাংলা",
+      duaTitle: "দোয়া",
+      duaSubtitle: "আরবি, ইংরেজি অর্থ এবং বাংলা অর্থসহ নির্বাচিত সহিহ দোয়া।",
+      randomDuaBtn: "যেকোনো দোয়া",
+      findDuaTitle: "দোয়া খুঁজুন",
+      duaHint: "এখানে আরবি দোয়ার সাথে ইংরেজি ও বাংলা অর্থ দেখানো হয়। কুরআন API পরিবর্তন না করেই আরও দোয়া যোগ করা যাবে।",
+      duaSearchPlaceholder: "দোয়া খুঁজুন",
+      namesTabTitle: "৯৯ নাম",
+      namesTabCaption: "আল্লাহর নাম ও অর্থ",
+      namesTitle: "আল্লাহর ৯৯ নাম",
+      namesSubtitle: "আরবি নামের সাথে ইংরেজি ও বাংলা অর্থ।",
+      namesSearchPlaceholder: "নাম বা অর্থ খুঁজুন",
+      noNamesFound: "আপনার সার্চের সাথে কোনো নাম মেলেনি।"
+    }
+  };
+
+  const previewMode = new URLSearchParams(window.location.search).get("preview") === "1";
+  if (!localStorage.getItem("isLoggedIn") && !previewMode) {
+    window.location.href = "login.html";
+  } else {
+    refreshSubscriptionStatus();
+  }
+
+  function t(key) {
+    return copy[currentLang][key] || copy.en[key] || key;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+
+  function refreshMonthNames() {
+    const monthSelect = document.getElementById("prayerMonth");
+    if (!monthSelect) return;
+    const names = currentLang === "bn"
+      ? ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"]
+      : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    [...monthSelect.options].forEach((option, index) => {
+      option.textContent = names[index] || option.textContent;
+    });
+  }
+
+  function applyLanguage(lang) {
+    currentLang = copy[lang] ? lang : "en";
+    document.documentElement.lang = currentLang;
+    localStorage.setItem("qbLang", currentLang);
+    languageSelect.value = currentLang;
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+      const key = element.dataset.i18n;
+      if (copy[currentLang][key]) element.textContent = copy[currentLang][key];
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+      const key = element.dataset.i18nPlaceholder;
+      if (copy[currentLang][key]) element.placeholder = copy[currentLang][key];
+    });
+    searchInput.placeholder = t("searchPlaceholder");
+    const duaSearch = document.getElementById("duaSearch");
+    if (duaSearch) duaSearch.placeholder = t("duaSearchPlaceholder");
+    renderDuas();
+    renderAllahNames();
+    if (latestPrayerPayload) renderPrayerTiles(latestPrayerPayload);
+    updateLiveClock();
+    renderHeroSuggestion();
+    if (allSurahs.length) filterSurahs();
+  }
+
+  function logout() {
+    localStorage.clear();
+    window.location.href = "login.html";
+  }
+
+  async function unsubscribe() {
+    const phone = localStorage.getItem("phone");
+    const btn = document.getElementById("unsubBtn");
+
+    if (!phone) {
+      logout();
+      return;
+    }
+
+    if (!confirm("Do you want to unsubscribe?")) return;
+
+    btn.disabled = true;
+    btn.textContent = currentLang === "bn" ? "প্রক্রিয়াধীন..." : "Processing...";
+
+    try {
+      await fetch("https://androidcontentapp.xyz/AlokitoQuranSHA/unsubscribe.php", {
+        method: "POST",
+        body: new URLSearchParams({ user_mobile: phone })
+      });
+      localStorage.clear();
+      window.location.href = "login.html";
+    } catch (error) {
+      alert("Network error. Please try again.");
+      btn.disabled = false;
+      btn.textContent = t("unsubscribe");
+    }
+  }
+
+  languageSelect.addEventListener("change", event => applyLanguage(event.target.value));
+
+  document.querySelectorAll(".feature-tab").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".feature-tab").forEach(tab => tab.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
+      button.classList.add("active");
+      document.getElementById(button.dataset.mainTab).classList.add("active");
+    });
+  });
+
+  function typeLabel(type) {
+    if (!type) return "";
+    const meccan = type.toLowerCase() === "meccan";
+    if (currentLang === "bn") return meccan ? "মাক্কী" : "মাদানী";
+    return meccan ? "Meccan" : "Medinan";
+  }
+
+  function updateResultCount(count) {
+    resultCount.textContent = currentLang === "bn"
+      ? `${count} ${t("surahs")}`
+      : count === 1 ? `1 ${t("surah")}` : `${count} ${t("surahs")}`;
+  }
+
+  function getSurahSearchText(surah) {
+    return [
+      surah.id,
+      surah.name,
+      surah.transliteration,
+      surah.translation,
+      typeLabel(surah.type),
+      surah.type,
+      surah.total_verses
+    ].join(" ").toLowerCase();
+  }
+
+  function renderSurahs(surahs) {
+    content.className = "surah-grid";
+    updateResultCount(surahs.length);
+    if (!surahs.length) {
+      content.innerHTML = `<div class="empty">${escapeHtml(t("noMatch"))}</div>`;
+      return;
+    }
+    content.innerHTML = surahs.map(surah => `
+      <a class="surah-card" href="surah.html?id=${encodeURIComponent(surah.id)}">
+        <span class="surah-number">${escapeHtml(surah.id)}</span>
+        <span>
+          <span class="surah-name">${escapeHtml(surah.transliteration || t("surah") + " " + surah.id)}</span>
+          <span class="arabic-name">${escapeHtml(surah.name || "")}</span>
+          <span class="meta">${escapeHtml(surah.translation || "")}<br>${escapeHtml(typeLabel(surah.type))}${surah.total_verses ? " - " + escapeHtml(surah.total_verses) + " " + escapeHtml(t("verses")) : ""}</span>
+        </span>
+      </a>
+    `).join("");
+  }
+  function filterSurahs() {
+    const query = searchInput.value.trim().toLowerCase();
+    const filtered = query ? allSurahs.filter(surah => getSurahSearchText(surah).includes(query)) : allSurahs;
+    renderSurahs(filtered);
+  }
+
+  function renderError() {
+    content.className = "status";
+    resultCount.textContent = t("unavailable");
+    content.innerHTML = `<div>${escapeHtml(t("loadError"))}<br><button class="primary-btn" onclick="loadSurahs()">${escapeHtml(t("tryAgain"))}</button></div>`;
+  }
+
+  async function loadSurahs() {
+    content.className = "status";
+    content.textContent = t("loadingSurahs");
+    resultCount.textContent = "Loading...";
+    try {
+      const response = await fetch(QURAN_DATA_URL);
+      if (!response.ok) throw new Error("Request failed");
+      const data = await response.json();
+      const surahs = Array.isArray(data) ? data : Array.isArray(data?.surahs) ? data.surahs : [];
+      if (!surahs.length) throw new Error("No surahs found");
+      allSurahs = surahs;
+      filterSurahs();
+      renderHeroSuggestion();
+    } catch (error) {
+      renderError();
+    }
+  }
+
+  function collectionOptions(selected = "bukhari") {
+    return DEFAULT_COLLECTIONS.map(key => `<option value="${key}" ${key === selected ? "selected" : ""}>${key}</option>`).join("");
+  }
+
+  const ALLAH_NAMES = `
+الرَّحْمَن|Ar-Rahman|The Most Compassionate|পরম দয়াময়
+الرَّحِيم|Ar-Rahim|The Most Merciful|অতি দয়ালু
+الْمَلِك|Al-Malik|The King|সর্বাধিপতি
+الْقُدُّوس|Al-Quddus|The Most Holy|অতি পবিত্র
+السَّلاَم|As-Salam|The Source of Peace|শান্তির উৎস
+الْمُؤْمِن|Al-Mu’min|The Giver of Faith and Security|নিরাপত্তা ও ঈমানদানকারী
+الْمُهَيْمِن|Al-Muhaymin|The Guardian|সর্বক্ষণ রক্ষণকারী
+الْعَزِيز|Al-Aziz|The Almighty|মহাপরাক্রমশালী
+الْجَبَّار|Al-Jabbar|The Compeller|মহাশক্তিধর
+الْمُتَكَبِّر|Al-Mutakabbir|The Supreme|মহামহিমান্বিত
+الْخَالِق|Al-Khaliq|The Creator|স্রষ্টা
+الْبَارِئ|Al-Bari|The Originator|সুনিপুণ সৃষ্টিকারী
+الْمُصَوِّر|Al-Musawwir|The Fashioner|আকৃতি দানকারী
+الْغَفَّار|Al-Ghaffar|The All-Forgiving|অত্যন্ত ক্ষমাশীল
+الْقَهَّار|Al-Qahhar|The Subduer|পরম দমনকারী
+الْوَهَّاب|Al-Wahhab|The Bestower|মহাদাতা
+الرَّزَّاق|Ar-Razzaq|The Provider|রিজিকদাতা
+الْفَتَّاح|Al-Fattah|The Opener|উন্মুক্তকারী ও বিজয়দাতা
+اَلْعَلِيْم|Al-Alim|The All-Knowing|সর্বজ্ঞ
+الْقَابِض|Al-Qabid|The Withholder|সংকোচনকারী
+الْبَاسِط|Al-Basit|The Expander|প্রশস্তকারী
+الْخَافِض|Al-Khafid|The Abaser|নম্রকারী
+الرَّافِع|Ar-Rafi|The Exalter|উন্নতকারী
+الْمُعِز|Al-Mu'izz|The Honourer|সম্মানদানকারী
+المُذِل|Al-Mudhill|The Dishonourer|অপমানকারী
+السَّمِيع|As-Sami|The All-Hearing|সর্বশ্রোতা
+الْبَصِير|Al-Basir|The All-Seeing|সর্বদ্রষ্টা
+الْحَكَم|Al-Hakam|The Judge|ন্যায়বিচারক
+الْعَدْل|Al-Adl|The Utterly Just|পরিপূর্ণ ন্যায়পরায়ণ
+اللَّطِيف|Al-Latif|The Subtle and Kind|সূক্ষ্মদর্শী ও দয়ালু
+الْخَبِير|Al-Khabir|The All-Aware|সর্বজ্ঞাত
+الْحَلِيم|Al-Halim|The Forbearing|সহনশীল
+الْعَظِيم|Al-Azim|The Magnificent|মহান
+الْغَفُور|Al-Ghafur|The Forgiving|ক্ষমাশীল
+الشَّكُور|Ash-Shakur|The Appreciative|কৃতজ্ঞতার প্রতিদানকারী
+الْعَلِي|Al-Ali|The Most High|সর্বোচ্চ
+الْكَبِير|Al-Kabir|The Most Great|সুমহান
+الْحَفِيظ|Al-Hafiz|The Preserver|সংরক্ষণকারী
+المُقيِت|Al-Muqit|The Sustainer|জীবিকা ও শক্তিদাতা
+الْحسِيب|Al-Hasib|The Reckoner|হিসাবগ্রহণকারী
+الْجَلِيل|Al-Jalil|The Majestic|মহিমান্বিত
+الْكَرِيم|Al-Karim|The Generous|মহানুভব
+الرَّقِيب|Ar-Raqib|The Watchful|সতর্ক পর্যবেক্ষক
+الْمُجِيب|Al-Mujib|The Responsive|দোয়া কবুলকারী
+الْوَاسِع|Al-Wasi|The All-Encompassing|অসীম প্রশস্ত
+الْحَكِيم|Al-Hakim|The Wise|প্রজ্ঞাময়
+الْوَدُود|Al-Wadud|The Loving|ভালোবাসাময়
+الْمَجِيد|Al-Majid|The Glorious|গৌরবময়
+الْبَاعِث|Al-Ba'ith|The Resurrector|পুনরুত্থানকারী
+الشَّهِيد|Ash-Shahid|The Witness|সাক্ষী
+الْحَق|Al-Haqq|The Truth|চিরসত্য
+الْوَكِيل|Al-Wakil|The Trustee|ভরসাস্থল
+الْقَوِي|Al-Qawiyy|The Strong|মহাশক্তিমান
+الْمَتِين|Al-Matin|The Firm|সুদৃঢ়
+الْوَلِي|Al-Waliyy|The Protecting Friend|অভিভাবক
+الْحَمِيد|Al-Hamid|The Praiseworthy|প্রশংসিত
+الْمُحْصِي|Al-Muhsi|The Accounter|সবকিছুর হিসাবকারী
+الْمُبْدِئ|Al-Mubdi|The Originator|প্রথম সৃষ্টিকারী
+الْمُعِيد|Al-Mu'id|The Restorer|পুনরায় ফিরিয়ে আনেন যিনি
+الْمُحْيِي|Al-Muhyi|The Giver of Life|জীবনদানকারী
+اَلْمُمِيت|Al-Mumit|The Bringer of Death|মৃত্যুদানকারী
+الْحَي|Al-Hayy|The Ever-Living|চিরঞ্জীব
+الْقَيُّوم|Al-Qayyum|The Sustainer of All|সবকিছুর ধারক ও রক্ষক
+الْوَاجِد|Al-Wajid|The Perceiver|সবকিছু লাভকারী
+الْمَاجِد|Al-Majid|The Noble|মহিমান্বিত
+الْواحِد|Al-Wahid|The One|এক ও অদ্বিতীয়
+اَلاَحَد|Al-Ahad|The Unique|একক
+الصَّمَد|As-Samad|The Eternal Refuge|অমুখাপেক্ষী আশ্রয়স্থল
+الْقَادِر|Al-Qadir|The All-Powerful|সর্বশক্তিমান
+الْمُقْتَدِر|Al-Muqtadir|The Determiner|পরিপূর্ণ ক্ষমতাবান
+الْمُقَدِّم|Al-Muqaddim|The Expediter|অগ্রগামীকারী
+الْمُؤَخِّر|Al-Mu'akhkhir|The Delayer|পিছিয়ে দেন যিনি
+الأوَّل|Al-Awwal|The First|প্রথম
+الآخِر|Al-Akhir|The Last|শেষ
+الظَّاهِر|Az-Zahir|The Manifest|প্রকাশ্য
+الْبَاطِن|Al-Batin|The Hidden|গুপ্ত
+الْوَالِي|Al-Wali|The Governor|পরিচালনাকারী
+الْمُتَعَالِي|Al-Muta'ali|The Self Exalted|সর্বোচ্চ মর্যাদাবান
+الْبَرُّ|Al-Barr|The Source of Goodness|পরম কল্যাণময়
+التَّوَاب|At-Tawwab|The Acceptor of Repentance|তওবা কবুলকারী
+الْمُنْتَقِم|Al-Muntaqim|The Avenger|প্রতিশোধ গ্রহণকারী
+العَفُو|Al-Afuww|The Pardoner|ক্ষমাকারী
+الرَّؤُوف|Ar-Ra'uf|The Most Kind|অতিশয় স্নেহশীল
+مَالِكُ الْمُلْك|Malik-ul-Mulk|Master of the Kingdom|সমগ্র রাজত্বের মালিক
+ذُوالْجَلاَلِ وَالإكْرَام|Dhul-Jalali wal-Ikram|Lord of Majesty and Honour|মহিমা ও সম্মানের অধিকারী
+الْمُقْسِط|Al-Muqsit|The Equitable|ন্যায় প্রতিষ্ঠাকারী
+الْجَامِع|Al-Jami|The Gatherer|একত্রকারী
+الْغَنِي|Al-Ghani|The Self-Sufficient|অমুখাপেক্ষী
+الْمُغْنِي|Al-Mughni|The Enricher|অভাবমুক্তকারী
+اَلْمَانِع|Al-Mani|The Preventer|নিবারণকারী
+الضَّار|Ad-Darr|The Distresser|ক্ষতি পৌঁছাতে সক্ষম
+النَّافِع|An-Nafi|The Benefactor|উপকারকারী
+النُّور|An-Nur|The Light|আলো
+الْهَادِي|Al-Hadi|The Guide|পথপ্রদর্শক
+الْبَدِيع|Al-Badi|The Incomparable Originator|অতুলনীয় সৃষ্টিকারী
+اَلْبَاقِي|Al-Baqi|The Everlasting|চিরস্থায়ী
+الْوَارِث|Al-Warith|The Inheritor|চূড়ান্ত উত্তরাধিকারী
+الرَّشِيد|Ar-Rashid|The Guide to Right Path|সঠিক পথপ্রদর্শক
+الصَّبُور|As-Sabur|The Patient|অতিশয় ধৈর্যশীল
+`.trim().split("\n").map((line, index) => {
+    const [arabic, transliteration, english, bangla] = line.split("|");
+    return { id: index + 1, arabic, transliteration, english, bangla };
+  });
+
+
+  const DUAS = [
+    { title: { en: "Before sleeping", bn: "ঘুমানোর আগে" }, category: { en: "Daily", bn: "দৈনন্দিন" }, arabic: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", english: "In Your name, O Allah, I die and I live.", bangla: "হে আল্লাহ, আপনার নামেই আমি মৃত্যুবরণ করি এবং জীবন লাভ করি।", source: "Sahih al-Bukhari" },
+    { title: { en: "After waking up", bn: "ঘুম থেকে ওঠার পর" }, category: { en: "Daily", bn: "দৈনন্দিন" }, arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", english: "All praise is for Allah who gave us life after causing us to die, and to Him is the resurrection.", bangla: "সকল প্রশংসা আল্লাহর জন্য, যিনি আমাদের মৃত্যুর পর জীবন দিয়েছেন; আর তাঁর কাছেই পুনরুত্থান।", source: "Sahih al-Bukhari" },
+    { title: { en: "Entering the restroom", bn: "টয়লেটে প্রবেশের আগে" }, category: { en: "Daily", bn: "দৈনন্দিন" }, arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ", english: "O Allah, I seek refuge in You from male and female devils.", bangla: "হে আল্লাহ, আমি আপনার কাছে অপবিত্র জিন ও শয়তান থেকে আশ্রয় চাই।", source: "Sahih al-Bukhari, Sahih Muslim" },
+    { title: { en: "Leaving the restroom", bn: "টয়লেট থেকে বের হওয়ার পর" }, category: { en: "Daily", bn: "দৈনন্দিন" }, arabic: "غُفْرَانَكَ", english: "I seek Your forgiveness.", bangla: "আমি আপনার ক্ষমা প্রার্থনা করছি।", source: "Sunan Abi Dawud, Jami at-Tirmidhi" },
+    { title: { en: "Before eating", bn: "খাবারের আগে" }, category: { en: "Food", bn: "খাবার" }, arabic: "بِسْمِ اللَّهِ", english: "In the name of Allah.", bangla: "আল্লাহর নামে শুরু করছি।", source: "Sunan Abi Dawud, Jami at-Tirmidhi" },
+    { title: { en: "After eating", bn: "খাবারের পর" }, category: { en: "Food", bn: "খাবার" }, arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ", english: "All praise is for Allah who fed me this and provided it for me without any power or might from me.", bangla: "সকল প্রশংসা আল্লাহর জন্য, যিনি আমাকে এই খাবার খাইয়েছেন এবং আমার শক্তি-সামর্থ্য ছাড়াই তা দিয়েছেন।", source: "Sunan Abi Dawud, Jami at-Tirmidhi" },
+    { title: { en: "Leaving home", bn: "ঘর থেকে বের হওয়ার সময়" }, category: { en: "Travel", bn: "যাত্রা" }, arabic: "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", english: "In the name of Allah; I place my trust in Allah; there is no power and no strength except with Allah.", bangla: "আল্লাহর নামে বের হচ্ছি; আল্লাহর উপর ভরসা করলাম; আল্লাহ ছাড়া কোনো শক্তি ও সামর্থ্য নেই।", source: "Sunan Abi Dawud, Jami at-Tirmidhi" },
+    { title: { en: "Entering home", bn: "ঘরে প্রবেশের সময়" }, category: { en: "Daily", bn: "দৈনন্দিন" }, arabic: "بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا", english: "In the name of Allah we enter, in the name of Allah we leave, and upon our Lord we rely.", bangla: "আল্লাহর নামে আমরা প্রবেশ করলাম, আল্লাহর নামে বের হয়েছিলাম, এবং আমাদের রবের উপরই ভরসা করলাম।", source: "Sunan Abi Dawud" },
+    { title: { en: "Morning remembrance", bn: "সকালের যিকির" }, category: { en: "Morning and evening", bn: "সকাল-সন্ধ্যা" }, arabic: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ", english: "O Allah, by You we enter the morning and by You we enter the evening; by You we live and by You we die, and to You is the resurrection.", bangla: "হে আল্লাহ, আপনার মাধ্যমেই আমরা সকালে উপনীত হই, সন্ধ্যায় উপনীত হই, জীবিত থাকি ও মৃত্যুবরণ করি; আর আপনার কাছেই পুনরুত্থান।", source: "Sunan Abi Dawud, Jami at-Tirmidhi" },
+    { title: { en: "Evening remembrance", bn: "সন্ধ্যার যিকির" }, category: { en: "Morning and evening", bn: "সকাল-সন্ধ্যা" }, arabic: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ", english: "O Allah, by You we enter the evening and by You we enter the morning; by You we live and by You we die, and to You is the return.", bangla: "হে আল্লাহ, আপনার মাধ্যমেই আমরা সন্ধ্যায় উপনীত হই, সকালে উপনীত হই, জীবিত থাকি ও মৃত্যুবরণ করি; আর আপনার কাছেই প্রত্যাবর্তন।", source: "Sunan Abi Dawud, Jami at-Tirmidhi" },
+    { title: { en: "Seeking beneficial knowledge", bn: "উপকারী জ্ঞান চাওয়া" }, category: { en: "Knowledge", bn: "জ্ঞান" }, arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا", english: "O Allah, I ask You for beneficial knowledge, good provision, and accepted deeds.", bangla: "হে আল্লাহ, আমি আপনার কাছে উপকারী জ্ঞান, পবিত্র রিজিক এবং কবুলযোগ্য আমল চাই।", source: "Sunan Ibn Majah" },
+    { title: { en: "For parents", bn: "মা-বাবার জন্য" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", english: "My Lord, have mercy upon them as they raised me when I was small.", bangla: "হে আমার রব, তারা যেমন শৈশবে আমাকে লালন-পালন করেছেন, তেমনি আপনি তাদের প্রতি দয়া করুন।", source: "Quran 17:24" },
+    { title: { en: "For good in both worlds", bn: "দুনিয়া ও আখিরাতের কল্যাণ" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", english: "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.", bangla: "হে আমাদের রব, আমাদের দুনিয়ায় কল্যাণ দিন, আখিরাতে কল্যাণ দিন এবং আগুনের শাস্তি থেকে রক্ষা করুন।", source: "Quran 2:201" },
+    { title: { en: "For forgiveness", bn: "ক্ষমা প্রার্থনা" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ", english: "Our Lord, we have wronged ourselves. If You do not forgive us and have mercy on us, we will surely be among the losers.", bangla: "হে আমাদের রব, আমরা নিজেদের উপর জুলুম করেছি। আপনি ক্ষমা ও দয়া না করলে আমরা অবশ্যই ক্ষতিগ্রস্তদের অন্তর্ভুক্ত হব।", source: "Quran 7:23" },
+    { title: { en: "When distressed", bn: "দুশ্চিন্তার সময়" }, category: { en: "Protection", bn: "আশ্রয়" }, arabic: "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", english: "There is no deity except You; glory be to You. Indeed, I was among the wrongdoers.", bangla: "আপনি ছাড়া কোনো ইলাহ নেই; আপনি পবিত্র। নিশ্চয়ই আমি জালিমদের অন্তর্ভুক্ত ছিলাম।", source: "Quran 21:87" },
+    { title: { en: "Increase me in knowledge", bn: "জ্ঞান বৃদ্ধির দোয়া" }, category: { en: "Knowledge", bn: "জ্ঞান" }, arabic: "رَبِّ زِدْنِي عِلْمًا", english: "My Lord, increase me in knowledge.", bangla: "হে আমার রব, আমার জ্ঞান বৃদ্ধি করুন।", source: "Quran 20:114" },
+    { title: { en: "Keep our hearts firm", bn: "অন্তর স্থির রাখার দোয়া" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ", english: "Our Lord, do not let our hearts deviate after You have guided us, and grant us mercy from Yourself. Indeed, You are the Bestower.", bangla: "হে আমাদের রব, আপনি হেদায়াত দেওয়ার পর আমাদের অন্তরকে বক্র করবেন না; আপনার পক্ষ থেকে আমাদের রহমত দান করুন। নিশ্চয়ই আপনি মহাদাতা।", source: "Quran 3:8" },
+    { title: { en: "Forgive our sins and excesses", bn: "গুনাহ ও সীমালঙ্ঘনের ক্ষমা" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ", english: "Our Lord, forgive our sins and excesses in our affairs, make our feet firm, and help us against the disbelieving people.", bangla: "হে আমাদের রব, আমাদের গুনাহ ও কাজে সীমালঙ্ঘন ক্ষমা করুন, আমাদের পা দৃঢ় রাখুন এবং কাফির সম্প্রদায়ের বিরুদ্ধে সাহায্য করুন।", source: "Quran 3:147" },
+    { title: { en: "Make me establish prayer", bn: "নামাজ প্রতিষ্ঠার দোয়া" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ", english: "My Lord, make me an establisher of prayer, and also from my descendants. Our Lord, accept my supplication.", bangla: "হে আমার রব, আমাকে নামাজ প্রতিষ্ঠাকারী করুন এবং আমার বংশধরদের মধ্যেও করুন। হে আমাদের রব, আমার দোয়া কবুল করুন।", source: "Quran 14:40" },
+    { title: { en: "Forgive me and my parents", bn: "নিজ ও মা-বাবার ক্ষমা" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ", english: "Our Lord, forgive me, my parents, and the believers on the Day the account is established.", bangla: "হে আমাদের রব, হিসাব প্রতিষ্ঠিত হওয়ার দিনে আমাকে, আমার মা-বাবাকে এবং মুমিনদের ক্ষমা করুন।", source: "Quran 14:41" },
+    { title: { en: "Family as comfort of eyes", bn: "পরিবারের শান্তির দোয়া" }, category: { en: "Family", bn: "পরিবার" }, arabic: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا", english: "Our Lord, grant us from our spouses and offspring comfort to our eyes, and make us leaders for the righteous.", bangla: "হে আমাদের রব, আমাদের স্ত্রী-সন্তানদের পক্ষ থেকে চোখের শীতলতা দান করুন এবং আমাদের মুত্তাকীদের নেতা বানান।", source: "Quran 25:74" },
+    { title: { en: "Mercy and right guidance", bn: "রহমত ও সঠিক পথ" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا", english: "Our Lord, grant us mercy from Yourself and guide us rightly through our affair.", bangla: "হে আমাদের রব, আপনার পক্ষ থেকে আমাদের রহমত দিন এবং আমাদের কাজে সঠিক পথ সহজ করে দিন।", source: "Quran 18:10" },
+    { title: { en: "A blessed landing", bn: "বরকতময় অবতরণের দোয়া" }, category: { en: "Travel", bn: "যাত্রা" }, arabic: "رَبِّ أَنْزِلْنِي مُنْزَلًا مُبَارَكًا وَأَنْتَ خَيْرُ الْمُنْزِلِينَ", english: "My Lord, let me land at a blessed landing place, and You are the best of those who bring to land.", bangla: "হে আমার রব, আমাকে বরকতময় স্থানে অবতরণ করান; আর আপনি সর্বোত্তম অবতরণকারী।", source: "Quran 23:29" },
+    { title: { en: "Wisdom and righteous company", bn: "প্রজ্ঞা ও সৎ সঙ্গ" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبِّ هَبْ لِي حُكْمًا وَأَلْحِقْنِي بِالصَّالِحِينَ", english: "My Lord, grant me wisdom and join me with the righteous.", bangla: "হে আমার রব, আমাকে প্রজ্ঞা দান করুন এবং আমাকে সৎকর্মশীলদের সাথে যুক্ত করুন।", source: "Quran 26:83" },
+    { title: { en: "A truthful reputation", bn: "সত্যবাদী সুনামের দোয়া" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "وَاجْعَلْ لِي لِسَانَ صِدْقٍ فِي الْآخِرِينَ", english: "And grant me a truthful mention among later generations.", bangla: "আর পরবর্তী লোকদের মধ্যে আমার জন্য সত্যবাদী সুনাম দান করুন।", source: "Quran 26:84" },
+    { title: { en: "Inherit the Garden", bn: "জান্নাতের উত্তরাধিকার" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "وَاجْعَلْنِي مِنْ وَرَثَةِ جَنَّةِ النَّعِيمِ", english: "And make me among the inheritors of the Garden of Delight.", bangla: "আর আমাকে নেয়ামতপূর্ণ জান্নাতের উত্তরাধিকারীদের অন্তর্ভুক্ত করুন।", source: "Quran 26:85" },
+    { title: { en: "For any good", bn: "যেকোনো কল্যাণের দোয়া" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ", english: "My Lord, indeed I am in need of whatever good You send down to me.", bangla: "হে আমার রব, আপনি আমার প্রতি যে কল্যাণই নাজিল করবেন, আমি তার মুখাপেক্ষী।", source: "Quran 28:24" },
+    { title: { en: "Complete our light", bn: "নূর পূর্ণ করার দোয়া" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", english: "Our Lord, complete our light for us and forgive us. Indeed, You are over all things competent.", bangla: "হে আমাদের রব, আমাদের নূর পূর্ণ করে দিন এবং আমাদের ক্ষমা করুন। নিশ্চয়ই আপনি সব কিছুর উপর ক্ষমতাবান।", source: "Quran 66:8" },
+    { title: { en: "Forgive believers before us", bn: "আগের মুমিনদের জন্য ক্ষমা" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَحِيمٌ", english: "Our Lord, forgive us and our brothers who preceded us in faith, and do not place hatred in our hearts toward those who believe. Our Lord, You are Kind and Merciful.", bangla: "হে আমাদের রব, আমাদের এবং ঈমানে অগ্রগামী ভাইদের ক্ষমা করুন; মুমিনদের প্রতি আমাদের অন্তরে বিদ্বেষ রাখবেন না। হে আমাদের রব, আপনি দয়ালু ও পরম করুণাময়।", source: "Quran 59:10" },
+    { title: { en: "Do not burden us", bn: "সামর্থ্যের বাইরে বোঝা নয়" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا", english: "Our Lord, do not burden us with what we have no strength to bear. Pardon us, forgive us, and have mercy on us.", bangla: "হে আমাদের রব, আমাদের উপর এমন বোঝা চাপাবেন না যার শক্তি আমাদের নেই। আমাদের মাফ করুন, ক্ষমা করুন এবং দয়া করুন।", source: "Quran 2:286" },
+    { title: { en: "Patience and firm feet", bn: "সবর ও দৃঢ়তার দোয়া" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ", english: "Our Lord, pour patience upon us, make our feet firm, and help us against the disbelieving people.", bangla: "হে আমাদের রব, আমাদের উপর ধৈর্য ঢেলে দিন, আমাদের পা দৃঢ় রাখুন এবং কাফিরদের বিরুদ্ধে সাহায্য করুন।", source: "Quran 2:250" },
+    { title: { en: "Pour patience on us", bn: "ধৈর্য বর্ষণের দোয়া" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَتَوَفَّنَا مُسْلِمِينَ", english: "Our Lord, pour patience upon us and cause us to die as Muslims.", bangla: "হে আমাদের রব, আমাদের উপর ধৈর্য বর্ষণ করুন এবং মুসলিম অবস্থায় আমাদের মৃত্যু দিন।", source: "Quran 7:126" },
+    { title: { en: "Save us from wrongdoing people", bn: "জালিমদের থেকে মুক্তি" }, category: { en: "Protection", bn: "আশ্রয়" }, arabic: "رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِلْقَوْمِ الظَّالِمِينَ وَنَجِّنَا بِرَحْمَتِكَ مِنَ الْقَوْمِ الْكَافِرِينَ", english: "Our Lord, do not make us a trial for the wrongdoing people, and save us by Your mercy from the disbelieving people.", bangla: "হে আমাদের রব, আমাদের জালিম সম্প্রদায়ের পরীক্ষার বস্তু করবেন না এবং আপনার রহমতে কাফিরদের থেকে মুক্তি দিন।", source: "Quran 10:85-86" },
+    { title: { en: "I seek refuge from asking wrongly", bn: "অজ্ঞতাপূর্ণ প্রশ্ন থেকে আশ্রয়" }, category: { en: "Protection", bn: "আশ্রয়" }, arabic: "رَبِّ إِنِّي أَعُوذُ بِكَ أَنْ أَسْأَلَكَ مَا لَيْسَ لِي بِهِ عِلْمٌ وَإِلَّا تَغْفِرْ لِي وَتَرْحَمْنِي أَكُنْ مِنَ الْخَاسِرِينَ", english: "My Lord, I seek refuge in You from asking You about that of which I have no knowledge. Unless You forgive me and have mercy on me, I will be among the losers.", bangla: "হে আমার রব, যে বিষয়ে আমার জ্ঞান নেই তা আপনার কাছে চাওয়া থেকে আশ্রয় চাই। আপনি ক্ষমা ও দয়া না করলে আমি ক্ষতিগ্রস্তদের অন্তর্ভুক্ত হব।", source: "Quran 11:47" },
+    { title: { en: "Cause me to die Muslim", bn: "মুসলিম অবস্থায় মৃত্যু" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "تَوَفَّنِي مُسْلِمًا وَأَلْحِقْنِي بِالصَّالِحِينَ", english: "Cause me to die as a Muslim and join me with the righteous.", bangla: "আমাকে মুসলিম অবস্থায় মৃত্যু দিন এবং সৎকর্মশীলদের সাথে যুক্ত করুন।", source: "Quran 12:101" },
+    { title: { en: "Refuge from devils", bn: "শয়তান থেকে আশ্রয়" }, category: { en: "Protection", bn: "আশ্রয়" }, arabic: "رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَعُوذُ بِكَ رَبِّ أَنْ يَحْضُرُونِ", english: "My Lord, I seek refuge in You from the incitements of devils, and I seek refuge in You, my Lord, lest they be present with me.", bangla: "হে আমার রব, শয়তানদের কুমন্ত্রণা থেকে আপনার আশ্রয় চাই; তারা আমার কাছে উপস্থিত হওয়া থেকেও আপনার আশ্রয় চাই।", source: "Quran 23:97-98" },
+    { title: { en: "Mercy and forgiveness", bn: "রহমত ও ক্ষমা" }, category: { en: "Quranic", bn: "কুরআনিক" }, arabic: "رَبِّ اغْفِرْ وَارْحَمْ وَأَنْتَ خَيْرُ الرَّاحِمِينَ", english: "My Lord, forgive and have mercy, and You are the best of the merciful.", bangla: "হে আমার রব, ক্ষমা করুন ও দয়া করুন; আপনি দয়ালুদের মধ্যে শ্রেষ্ঠ।", source: "Quran 23:118" },
+    { title: { en: "Entering the mosque", bn: "মসজিদে প্রবেশের দোয়া" }, category: { en: "Prayer", bn: "নামাজ" }, arabic: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ", english: "O Allah, open for me the doors of Your mercy.", bangla: "হে আল্লাহ, আমার জন্য আপনার রহমতের দরজাগুলো খুলে দিন।", source: "Sahih Muslim" },
+    { title: { en: "Leaving the mosque", bn: "মসজিদ থেকে বের হওয়ার দোয়া" }, category: { en: "Prayer", bn: "নামাজ" }, arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ", english: "O Allah, I ask You from Your bounty.", bangla: "হে আল্লাহ, আমি আপনার অনুগ্রহ প্রার্থনা করছি।", source: "Sahih Muslim" },
+    { title: { en: "After wudu", bn: "ওজুর পর" }, category: { en: "Prayer", bn: "নামাজ" }, arabic: "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ", english: "I bear witness that none has the right to be worshipped except Allah alone with no partner, and I bear witness that Muhammad is His servant and messenger.", bangla: "আমি সাক্ষ্য দিচ্ছি, আল্লাহ ছাড়া কোনো ইলাহ নেই; তিনি এক, তাঁর কোনো শরিক নেই। এবং মুহাম্মদ তাঁর বান্দা ও রাসুল।", source: "Sahih Muslim" },
+    { title: { en: "After the adhan", bn: "আজানের পর" }, category: { en: "Prayer", bn: "নামাজ" }, arabic: "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ", english: "O Allah, Lord of this perfect call and established prayer, grant Muhammad al-Wasilah and virtue, and raise him to the praised station You promised him.", bangla: "হে আল্লাহ, এই পূর্ণ আহ্বান ও প্রতিষ্ঠিত নামাজের রব, মুহাম্মদকে ওয়াসিলা ও মর্যাদা দান করুন এবং তাঁকে সেই প্রশংসিত স্থানে উঠান যার প্রতিশ্রুতি আপনি দিয়েছেন।", source: "Sahih al-Bukhari" },
+    { title: { en: "Anxiety and sadness", bn: "দুশ্চিন্তা ও দুঃখ থেকে আশ্রয়" }, category: { en: "Protection", bn: "আশ্রয়" }, arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ وَالْبُخْلِ وَالْجُبْنِ وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ", english: "O Allah, I seek refuge in You from anxiety, sadness, weakness, laziness, miserliness, cowardice, the burden of debt, and being overpowered by people.", bangla: "হে আল্লাহ, আমি আপনার কাছে দুশ্চিন্তা, দুঃখ, অক্ষমতা, অলসতা, কৃপণতা, ভীরুতা, ঋণের বোঝা এবং মানুষের প্রভাবাধীন হওয়া থেকে আশ্রয় চাই।", source: "Sahih al-Bukhari" },
+    { title: { en: "Relief from debt", bn: "ঋণ থেকে মুক্তির দোয়া" }, category: { en: "Provision", bn: "রিজিক" }, arabic: "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ", english: "O Allah, suffice me with what You have made lawful instead of what You have forbidden, and enrich me by Your bounty from needing anyone besides You.", bangla: "হে আল্লাহ, আপনার হালাল দ্বারা আমাকে হারাম থেকে যথেষ্ট করুন এবং আপনার অনুগ্রহে আমাকে অন্য সবার থেকে অমুখাপেক্ষী করুন।", source: "Jami at-Tirmidhi" },
+    { title: { en: "When rain falls", bn: "বৃষ্টি হলে" }, category: { en: "Nature", bn: "প্রকৃতি" }, arabic: "اللَّهُمَّ صَيِّبًا نَافِعًا", english: "O Allah, make it beneficial rain.", bangla: "হে আল্লাহ, একে উপকারী বৃষ্টি করুন।", source: "Sahih al-Bukhari" },
+    { title: { en: "When seeing clouds or wind", bn: "মেঘ বা বাতাস দেখলে" }, category: { en: "Nature", bn: "প্রকৃতি" }, arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَأَعُوذُ بِكَ مِنْ شَرِّهَا", english: "O Allah, I ask You for its good and seek refuge in You from its evil.", bangla: "হে আল্লাহ, আমি এর কল্যাণ চাই এবং এর অকল্যাণ থেকে আপনার আশ্রয় চাই।", source: "Sunan Abi Dawud" },
+    { title: { en: "When wearing a garment", bn: "পোশাক পরার দোয়া" }, category: { en: "Daily", bn: "দৈনন্দিন" }, arabic: "الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ", english: "All praise is for Allah who clothed me with this and provided it for me without any power or might from me.", bangla: "সকল প্রশংসা আল্লাহর জন্য, যিনি আমাকে এই পোশাক পরিয়েছেন এবং আমার শক্তি-সামর্থ্য ছাড়াই তা দিয়েছেন।", source: "Sunan Abi Dawud, Jami at-Tirmidhi" },
+    { title: { en: "Riding transport", bn: "যানে ওঠার দোয়া" }, category: { en: "Travel", bn: "যাত্রা" }, arabic: "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ", english: "Glory be to the One who subjected this to us, and we could not have subdued it ourselves. Indeed, to our Lord we will return.", bangla: "পবিত্র তিনি, যিনি এটিকে আমাদের অধীন করেছেন; আমরা নিজেরা তা করতে সক্ষম ছিলাম না। আর নিশ্চয়ই আমরা আমাদের রবের কাছেই ফিরে যাব।", source: "Quran 43:13-14" },
+    { title: { en: "For the sick", bn: "অসুস্থ ব্যক্তির জন্য" }, category: { en: "Health", bn: "স্বাস্থ্য" }, arabic: "لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ", english: "No harm; may it be purification, if Allah wills.", bangla: "কোনো ক্ষতি নেই; ইনশাআল্লাহ এটি পবিত্রতার কারণ হবে।", source: "Sahih al-Bukhari" },
+    { title: { en: "When feeling pain", bn: "ব্যথা অনুভব করলে" }, category: { en: "Health", bn: "স্বাস্থ্য" }, arabic: "بِسْمِ اللَّهِ، أَعُوذُ بِعِزَّةِ اللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ", english: "In the name of Allah. I seek refuge in Allah's might and power from the evil of what I feel and fear.", bangla: "আল্লাহর নামে। আমি যে ব্যথা অনুভব করছি ও ভয় করছি তার অকল্যাণ থেকে আল্লাহর সম্মান ও ক্ষমতার আশ্রয় চাই।", source: "Sahih Muslim" },
+    { title: { en: "For protection at night", bn: "রাতে আশ্রয়ের দোয়া" }, category: { en: "Protection", bn: "আশ্রয়" }, arabic: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", english: "I seek refuge in the perfect words of Allah from the evil of what He has created.", bangla: "আল্লাহর পরিপূর্ণ কালিমার আশ্রয় চাই, তাঁর সৃষ্টির অকল্যাণ থেকে।", source: "Sahih Muslim" },
+    { title: { en: "Master supplication for forgiveness", bn: "ক্ষমার শ্রেষ্ঠ দোয়া" }, category: { en: "Forgiveness", bn: "ক্ষমা" }, arabic: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ", english: "O Allah, You are my Lord; none has the right to be worshipped except You. You created me and I am Your servant. I keep Your covenant and promise as much as I can. I seek refuge in You from the evil I have done. I acknowledge Your favor upon me and acknowledge my sin, so forgive me, for none forgives sins except You.", bangla: "হে আল্লাহ, আপনি আমার রব; আপনি ছাড়া কোনো ইলাহ নেই। আপনি আমাকে সৃষ্টি করেছেন এবং আমি আপনার বান্দা। সাধ্য অনুযায়ী আপনার অঙ্গীকারে আছি। আমি আমার কাজের অকল্যাণ থেকে আপনার আশ্রয় চাই। আপনার নেয়ামত স্বীকার করছি এবং আমার গুনাহও স্বীকার করছি; তাই আমাকে ক্ষমা করুন, কারণ আপনি ছাড়া কেউ গুনাহ ক্ষমা করে না।", source: "Sahih al-Bukhari" },
+    {"title":{"en":"Ask for Paradise","bn":"জান্নাত চাওয়ার দোয়া"},"category":{"en":"Hereafter","bn":"আখিরাত"},"arabic":"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ","english":"O Allah, I ask You for Paradise.","bangla":"হে আল্লাহ, আমি আপনার কাছে জান্নাত চাই।","source":"Sunan Abi Dawud"},
+    {"title":{"en":"Refuge from Hellfire","bn":"জাহান্নাম থেকে আশ্রয়"},"category":{"en":"Hereafter","bn":"আখিরাত"},"arabic":"اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ","english":"O Allah, save me from the Fire.","bangla":"হে আল্লাহ, আমাকে জাহান্নাম থেকে রক্ষা করুন।","source":"Sunan Abi Dawud"},
+    {"title":{"en":"Refuge from grave punishment","bn":"কবরের আযাব থেকে আশ্রয়"},"category":{"en":"Protection","bn":"আশ্রয়"},"arabic":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ","english":"O Allah, I seek refuge in You from the punishment of the grave.","bangla":"হে আল্লাহ, আমি কবরের আযাব থেকে আপনার আশ্রয় চাই।","source":"Sahih al-Bukhari, Sahih Muslim"},
+    {"title":{"en":"Refuge from Dajjal","bn":"দাজ্জাল থেকে আশ্রয়"},"category":{"en":"Protection","bn":"আশ্রয়"},"arabic":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ","english":"O Allah, I seek refuge in You from the trial of the False Messiah.","bangla":"হে আল্লাহ, আমি মাসীহ দাজ্জালের ফিতনা থেকে আপনার আশ্রয় চাই।","source":"Sahih al-Bukhari, Sahih Muslim"},
+    {"title":{"en":"After prayer forgiveness","bn":"নামাজের পর ক্ষমা"},"category":{"en":"Prayer","bn":"নামাজ"},"arabic":"أَسْتَغْفِرُ اللَّهَ","english":"I seek Allah's forgiveness.","bangla":"আমি আল্লাহর কাছে ক্ষমা প্রার্থনা করছি।","source":"Sahih Muslim"},
+    {"title":{"en":"Peace after prayer","bn":"নামাজের পর শান্তির দোয়া"},"category":{"en":"Prayer","bn":"নামাজ"},"arabic":"اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ","english":"O Allah, You are Peace and from You is peace. Blessed are You, O Possessor of majesty and honor.","bangla":"হে আল্লাহ, আপনি শান্তি এবং আপনার পক্ষ থেকেই শান্তি। হে মহিমা ও সম্মানের অধিকারী, আপনি বরকতময়।","source":"Sahih Muslim"},
+    {"title":{"en":"Help in worship","bn":"ইবাদতে সাহায্য"},"category":{"en":"Prayer","bn":"নামাজ"},"arabic":"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ","english":"O Allah, help me remember You, thank You, and worship You well.","bangla":"হে আল্লাহ, আপনার যিকির, শুকরিয়া এবং সুন্দর ইবাদতে আমাকে সাহায্য করুন।","source":"Sunan Abi Dawud, Sunan an-Nasa'i"},
+    {"title":{"en":"Good character","bn":"সুন্দর চরিত্র"},"category":{"en":"Character","bn":"চরিত্র"},"arabic":"اللَّهُمَّ اهْدِنِي لِأَحْسَنِ الْأَخْلَاقِ","english":"O Allah, guide me to the best character.","bangla":"হে আল্লাহ, আমাকে সর্বোত্তম চরিত্রের দিকে পথ দেখান।","source":"Sahih Muslim"},
+    {"title":{"en":"Bad character protection","bn":"খারাপ চরিত্র থেকে আশ্রয়"},"category":{"en":"Character","bn":"চরিত্র"},"arabic":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ مُنْكَرَاتِ الْأَخْلَاقِ وَالْأَعْمَالِ وَالْأَهْوَاءِ","english":"O Allah, I seek refuge in You from evil character, deeds, and desires.","bangla":"হে আল্লাহ, আমি খারাপ চরিত্র, খারাপ কাজ ও খারাপ প্রবৃত্তি থেকে আপনার আশ্রয় চাই।","source":"Jami at-Tirmidhi"},
+    {"title":{"en":"Purify my soul","bn":"নফস পবিত্র করার দোয়া"},"category":{"en":"Character","bn":"চরিত্র"},"arabic":"اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا","english":"O Allah, grant my soul its piety and purify it; You are the best to purify it.","bangla":"হে আল্লাহ, আমার নফসকে তাকওয়া দিন এবং তাকে পবিত্র করুন; আপনিই তাকে পবিত্র করার শ্রেষ্ঠ সত্তা।","source":"Sahih Muslim"},
+    {"title":{"en":"Health in body","bn":"দেহের সুস্থতা"},"category":{"en":"Health","bn":"স্বাস্থ্য"},"arabic":"اللَّهُمَّ عَافِنِي فِي بَدَنِي","english":"O Allah, grant me health in my body.","bangla":"হে আল্লাহ, আমার দেহে সুস্থতা দান করুন।","source":"Sunan Abi Dawud"},
+    {"title":{"en":"Health in hearing","bn":"শ্রবণশক্তির সুস্থতা"},"category":{"en":"Health","bn":"স্বাস্থ্য"},"arabic":"اللَّهُمَّ عَافِنِي فِي سَمْعِي","english":"O Allah, grant me health in my hearing.","bangla":"হে আল্লাহ, আমার শ্রবণশক্তিতে সুস্থতা দান করুন।","source":"Sunan Abi Dawud"},
+    {"title":{"en":"Health in sight","bn":"দৃষ্টিশক্তির সুস্থতা"},"category":{"en":"Health","bn":"স্বাস্থ্য"},"arabic":"اللَّهُمَّ عَافِنِي فِي بَصَرِي","english":"O Allah, grant me health in my sight.","bangla":"হে আল্লাহ, আমার দৃষ্টিশক্তিতে সুস্থতা দান করুন।","source":"Sunan Abi Dawud"},
+    {"title":{"en":"Refuge from poverty","bn":"দারিদ্র্য থেকে আশ্রয়"},"category":{"en":"Provision","bn":"রিজিক"},"arabic":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْفَقْرِ","english":"O Allah, I seek refuge in You from poverty.","bangla":"হে আল্লাহ, আমি দারিদ্র্য থেকে আপনার আশ্রয় চাই।","source":"Sunan Abi Dawud"},
+    {"title":{"en":"Refuge from useless knowledge","bn":"অনুপকারী জ্ঞান থেকে আশ্রয়"},"category":{"en":"Knowledge","bn":"জ্ঞান"},"arabic":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ","english":"O Allah, I seek refuge in You from knowledge that does not benefit.","bangla":"হে আল্লাহ, আমি অনুপকারী জ্ঞান থেকে আপনার আশ্রয় চাই।","source":"Sahih Muslim"},
+    {"title":{"en":"Halal provision","bn":"হালাল রিজিক"},"category":{"en":"Provision","bn":"রিজিক"},"arabic":"اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ","english":"O Allah, suffice me with what You made lawful instead of what You made unlawful.","bangla":"হে আল্লাহ, আপনার হালাল দ্বারা আমাকে হারাম থেকে যথেষ্ট করুন।","source":"Jami at-Tirmidhi"},
+    {"title":{"en":"Enrich me by Your bounty","bn":"অনুগ্রহে অমুখাপেক্ষী করুন"},"category":{"en":"Provision","bn":"রিজিক"},"arabic":"وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ","english":"And enrich me by Your bounty from needing anyone besides You.","bangla":"আপনার অনুগ্রহে আমাকে অন্য সবার থেকে অমুখাপেক্ষী করুন।","source":"Jami at-Tirmidhi"},
+    {"title":{"en":"When angry","bn":"রাগ হলে"},"category":{"en":"Character","bn":"চরিত্র"},"arabic":"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ","english":"I seek refuge in Allah from Satan, the expelled.","bangla":"আমি বিতাড়িত শয়তান থেকে আল্লাহর আশ্রয় চাই।","source":"Sahih al-Bukhari, Sahih Muslim"},
+    {"title":{"en":"New moon","bn":"নতুন চাঁদ দেখলে"},"category":{"en":"Nature","bn":"প্রকৃতি"},"arabic":"اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ وَالسَّلَامَةِ وَالْإِسْلَامِ","english":"O Allah, bring it over us with security, faith, safety, and Islam.","bangla":"হে আল্লাহ, এই চাঁদ আমাদের উপর নিরাপত্তা, ঈমান, সালামত ও ইসলামের সাথে উদিত করুন।","source":"Jami at-Tirmidhi"},
+    {"title":{"en":"After rainfall","bn":"বৃষ্টির পর"},"category":{"en":"Nature","bn":"প্রকৃতি"},"arabic":"مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ","english":"We have been given rain by Allah's bounty and mercy.","bangla":"আমরা আল্লাহর অনুগ্রহ ও রহমতে বৃষ্টি পেয়েছি।","source":"Sahih al-Bukhari, Sahih Muslim"},
+    {"title":{"en":"For the host","bn":"মেহমানদারের জন্য"},"category":{"en":"Food","bn":"খাবার"},"arabic":"اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ","english":"O Allah, bless them in what You provided them, forgive them, and have mercy on them.","bangla":"হে আল্লাহ, আপনি তাদের যে রিজিক দিয়েছেন তাতে বরকত দিন, তাদের ক্ষমা করুন এবং দয়া করুন।","source":"Sahih Muslim"},
+    {"title":{"en":"For someone who fed you","bn":"যিনি খাবার খাওয়ালেন তার জন্য"},"category":{"en":"Food","bn":"খাবার"},"arabic":"اللَّهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِي وَاسْقِ مَنْ سَقَانِي","english":"O Allah, feed the one who fed me and give drink to the one who gave me drink.","bangla":"হে আল্লাহ, যিনি আমাকে খাবার খাইয়েছেন তাকে খাবার দিন এবং যিনি পান করিয়েছেন তাকে পানীয় দিন।","source":"Sahih Muslim"},
+    {"title":{"en":"For newly married","bn":"নবদম্পতির জন্য"},"category":{"en":"Family","bn":"পরিবার"},"arabic":"بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ","english":"May Allah bless you, send blessings upon you, and unite you both in goodness.","bangla":"আল্লাহ তোমাকে বরকত দিন, তোমার উপর বরকত নাজিল করুন এবং তোমাদের দুজনকে কল্যাণে একত্র করুন।","source":"Sunan Abi Dawud, Jami at-Tirmidhi"},
+    {"title":{"en":"For steadfast religion","bn":"দীনে অটল থাকার দোয়া"},"category":{"en":"Faith","bn":"ঈমান"},"arabic":"يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ","english":"O Turner of hearts, make my heart firm upon Your religion.","bangla":"হে অন্তরসমূহের পরিবর্তনকারী, আমার অন্তরকে আপনার দীনের উপর স্থির রাখুন।","source":"Jami at-Tirmidhi"},
+    {"title":{"en":"Guidance and piety","bn":"হেদায়াত ও তাকওয়া"},"category":{"en":"Faith","bn":"ঈমান"},"arabic":"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى","english":"O Allah, I ask You for guidance and piety.","bangla":"হে আল্লাহ, আমি আপনার কাছে হেদায়াত ও তাকওয়া চাই।","source":"Sahih Muslim"},
+    {"title":{"en":"Chastity and self-sufficiency","bn":"পবিত্রতা ও অমুখাপেক্ষিতা"},"category":{"en":"Faith","bn":"ঈমান"},"arabic":"وَالْعَفَافَ وَالْغِنَى","english":"And I ask You for chastity and self-sufficiency.","bangla":"আর আমি আপনার কাছে পবিত্রতা ও অমুখাপেক্ষিতা চাই।","source":"Sahih Muslim"},
+    {"title":{"en":"Light in heart","bn":"অন্তরে নূর"},"category":{"en":"Faith","bn":"ঈমান"},"arabic":"اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا","english":"O Allah, place light in my heart.","bangla":"হে আল্লাহ, আমার অন্তরে নূর দান করুন।","source":"Sahih al-Bukhari, Sahih Muslim"},
+    {"title":{"en":"Ease my task","bn":"কাজ সহজ করার দোয়া"},"category":{"en":"Knowledge","bn":"জ্ঞান"},"arabic":"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي","english":"My Lord, expand my chest and ease my task.","bangla":"হে আমার রব, আমার বক্ষ প্রশস্ত করুন এবং আমার কাজ সহজ করে দিন।","source":"Quran 20:25-26"},
+    {"title":{"en":"Loosen my tongue","bn":"কথা সহজ করার দোয়া"},"category":{"en":"Knowledge","bn":"জ্ঞান"},"arabic":"وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي","english":"Untie the knot from my tongue so they may understand my speech.","bangla":"আমার জিহ্বার জড়তা খুলে দিন, যাতে তারা আমার কথা বুঝতে পারে।","source":"Quran 20:27-28"},
+    {"title":{"en":"Do not leave me alone","bn":"একাকী না রাখার দোয়া"},"category":{"en":"Family","bn":"পরিবার"},"arabic":"رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنْتَ خَيْرُ الْوَارِثِينَ","english":"My Lord, do not leave me alone, while You are the best of inheritors.","bangla":"হে আমার রব, আমাকে একা ছেড়ে দেবেন না; আপনি উত্তরাধিকারীদের মধ্যে শ্রেষ্ঠ।","source":"Quran 21:89"},
+    {"title":{"en":"Righteous offspring","bn":"সৎ সন্তান চাওয়া"},"category":{"en":"Family","bn":"পরিবার"},"arabic":"رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً","english":"My Lord, grant me from Yourself good offspring.","bangla":"হে আমার রব, আপনার পক্ষ থেকে আমাকে পবিত্র সন্তান দান করুন।","source":"Quran 3:38"},
+    {"title":{"en":"You hear supplication","bn":"আপনি দোয়া শ্রবণকারী"},"category":{"en":"Faith","bn":"ঈমান"},"arabic":"إِنَّكَ سَمِيعُ الدُّعَاءِ","english":"Indeed, You are the Hearer of supplication.","bangla":"নিশ্চয়ই আপনি দোয়া শ্রবণকারী।","source":"Quran 3:38"},
+    {"title":{"en":"Save from Hell punishment","bn":"জাহান্নামের শাস্তি থেকে বাঁচা"},"category":{"en":"Hereafter","bn":"আখিরাত"},"arabic":"رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ","english":"Our Lord, avert from us the punishment of Hell.","bangla":"হে আমাদের রব, আমাদের থেকে জাহান্নামের শাস্তি ফিরিয়ে দিন।","source":"Quran 25:65"},
+    {"title":{"en":"Make me grateful","bn":"কৃতজ্ঞ বান্দা হওয়ার দোয়া"},"category":{"en":"Character","bn":"চরিত্র"},"arabic":"رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ","english":"My Lord, inspire me to be grateful for Your favor which You bestowed upon me.","bangla":"হে আমার রব, আপনি আমার উপর যে নেয়ামত দিয়েছেন তার কৃতজ্ঞতা আদায়ের তাওফিক দিন।","source":"Quran 27:19"},
+    {"title":{"en":"Do righteous deeds","bn":"সৎকাজের তাওফিক"},"category":{"en":"Character","bn":"চরিত্র"},"arabic":"وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ","english":"And inspire me to do righteous deeds that please You.","bangla":"আর এমন সৎকাজ করার তাওফিক দিন যা আপনি পছন্দ করেন।","source":"Quran 27:19"},
+    {"title":{"en":"Join righteous servants","bn":"সৎ বান্দাদের অন্তর্ভুক্তি"},"category":{"en":"Hereafter","bn":"আখিরাত"},"arabic":"وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ","english":"And admit me by Your mercy among Your righteous servants.","bangla":"আর আপনার রহমতে আমাকে আপনার সৎ বান্দাদের অন্তর্ভুক্ত করুন।","source":"Quran 27:19"},
+    {"title":{"en":"Protection from whispering","bn":"কুমন্ত্রণা থেকে আশ্রয়"},"category":{"en":"Protection","bn":"আশ্রয়"},"arabic":"قُلْ أَعُوذُ بِرَبِّ النَّاسِ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ","english":"Say: I seek refuge in the Lord of mankind from the evil of the retreating whisperer.","bangla":"বলুন, আমি মানুষের রবের আশ্রয় চাই আত্মগোপনকারী কুমন্ত্রণাদাতার অনিষ্ট থেকে।","source":"Quran 114:1-4"},
+    {"title":{"en":"Protection from envy","bn":"হিংসা থেকে আশ্রয়"},"category":{"en":"Protection","bn":"আশ্রয়"},"arabic":"وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ","english":"And from the evil of an envier when he envies.","bangla":"আর হিংসুক যখন হিংসা করে তার অনিষ্ট থেকে আশ্রয় চাই।","source":"Quran 113:5"},
+    {"title":{"en":"Thanking someone","bn":"কাউকে ধন্যবাদ দিতে"},"category":{"en":"Character","bn":"চরিত্র"},"arabic":"جَزَاكَ اللَّهُ خَيْرًا","english":"May Allah reward you with goodness.","bangla":"আল্লাহ আপনাকে উত্তম প্রতিদান দিন।","source":"Jami at-Tirmidhi"},
+    {"title":{"en":"For Allah's love","bn":"আল্লাহর ভালোবাসা"},"category":{"en":"Faith","bn":"ঈমান"},"arabic":"اللَّهُمَّ إِنِّي أَسْأَلُكَ حُبَّكَ وَحُبَّ مَنْ يُحِبُّكَ","english":"O Allah, I ask You for Your love and the love of those who love You.","bangla":"হে আল্লাহ, আমি আপনার ভালোবাসা এবং যারা আপনাকে ভালোবাসে তাদের ভালোবাসা চাই।","source":"Jami at-Tirmidhi"},
+    {"title":{"en":"Deeds beloved to Allah","bn":"আল্লাহর প্রিয় আমল"},"category":{"en":"Faith","bn":"ঈমান"},"arabic":"وَالْعَمَلَ الَّذِي يُبَلِّغُنِي حُبَّكَ","english":"And deeds that will bring me to Your love.","bangla":"আর এমন আমল চাই যা আমাকে আপনার ভালোবাসায় পৌঁছে দেবে।","source":"Jami at-Tirmidhi"},
+    {"title":{"en":"A blessed place","bn":"বরকতময় স্থান"},"category":{"en":"Travel","bn":"যাত্রা"},"arabic":"رَبِّ أَنْزِلْنِي مُنْزَلًا مُبَارَكًا","english":"My Lord, let me land at a blessed landing place.","bangla":"হে আমার রব, আমাকে বরকতময় স্থানে অবতরণ করান।","source":"Quran 23:29"},
+    {"title":{"en":"Best of those who bring to land","bn":"সর্বোত্তম অবতরণকারী"},"category":{"en":"Travel","bn":"যাত্রা"},"arabic":"وَأَنْتَ خَيْرُ الْمُنْزِلِينَ","english":"And You are the best of those who bring to land.","bangla":"আর আপনি সর্বোত্তম অবতরণকারী।","source":"Quran 23:29"},
+    {"title":{"en":"Wisdom","bn":"প্রজ্ঞা"},"category":{"en":"Knowledge","bn":"জ্ঞান"},"arabic":"رَبِّ هَبْ لِي حُكْمًا","english":"My Lord, grant me wisdom.","bangla":"হে আমার রব, আমাকে প্রজ্ঞা দান করুন।","source":"Quran 26:83"},
+    {"title":{"en":"Join me with righteous","bn":"সৎদের সাথে যুক্ত করুন"},"category":{"en":"Hereafter","bn":"আখিরাত"},"arabic":"وَأَلْحِقْنِي بِالصَّالِحِينَ","english":"And join me with the righteous.","bangla":"এবং আমাকে সৎকর্মশীলদের সাথে যুক্ত করুন।","source":"Quran 26:83"},
+    {"title":{"en":"Truthful reputation","bn":"সত্যবাদী সুনাম"},"category":{"en":"Character","bn":"চরিত্র"},"arabic":"وَاجْعَلْ لِي لِسَانَ صِدْقٍ فِي الْآخِرِينَ","english":"Grant me a truthful mention among later generations.","bangla":"পরবর্তী লোকদের মধ্যে আমার জন্য সত্যবাদী সুনাম দান করুন।","source":"Quran 26:84"},
+    {"title":{"en":"Garden inheritance","bn":"জান্নাতের উত্তরাধিকার"},"category":{"en":"Hereafter","bn":"আখিরাত"},"arabic":"وَاجْعَلْنِي مِنْ وَرَثَةِ جَنَّةِ النَّعِيمِ","english":"Make me among the inheritors of the Garden of Delight.","bangla":"আমাকে নেয়ামতপূর্ণ জান্নাতের উত্তরাধিকারীদের অন্তর্ভুক্ত করুন।","source":"Quran 26:85"},
+    {"title":{"en":"Any good from Allah","bn":"আল্লাহর যেকোনো কল্যাণ"},"category":{"en":"Provision","bn":"রিজিক"},"arabic":"رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ","english":"My Lord, I am in need of whatever good You send down to me.","bangla":"হে আমার রব, আপনি আমার প্রতি যে কল্যাণই নাজিল করবেন, আমি তার মুখাপেক্ষী।","source":"Quran 28:24"},
+    {"title":{"en":"Complete our light","bn":"নূর পূর্ণ করার দোয়া"},"category":{"en":"Hereafter","bn":"আখিরাত"},"arabic":"رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا","english":"Our Lord, complete our light for us and forgive us.","bangla":"হে আমাদের রব, আমাদের নূর পূর্ণ করে দিন এবং আমাদের ক্ষমা করুন।","source":"Quran 66:8"}
+  ];
+
+  function localized(value) {
+    if (!value || typeof value !== "object") return value || "";
+    return currentLang === "bn" ? value.bn : value.en;
+  }
+
+  function renderAllahNames() {
+    const target = document.getElementById("namesResult");
+    const input = document.getElementById("namesSearch");
+    if (!target) return;
+    const query = (input?.value || "").trim().toLowerCase();
+    const filtered = query
+      ? ALLAH_NAMES.filter(name => [
+          name.id,
+          name.arabic,
+          name.transliteration,
+          name.english,
+          name.bangla
+        ].join(" ").toLowerCase().includes(query))
+      : ALLAH_NAMES;
+
+    target.innerHTML = filtered.length ? filtered.map(name => `
+      <article class="name-card">
+        <span class="name-number">${localDigits(name.id)}</span>
+        <div class="allah-name-ar">${escapeHtml(name.arabic)}</div>
+        <div class="name-meaning">${escapeHtml(name.english)}</div>
+        <div class="name-meaning-bn">${escapeHtml(name.bangla)}</div>
+      </article>
+    `).join("") : `<div class="status">${escapeHtml(t("noNamesFound"))}</div>`;
+  }
+
+  function heroSuggestionItems() {
+    const dua = DUAS[(heroSuggestionRound * 5 + 4) % DUAS.length] || DUAS[0];
+    const surah = allSurahs.length ? allSurahs[(heroSuggestionRound * 17 + 1) % allSurahs.length] : null;
+    const hadithTitles = currentLang === "bn"
+      ? ["সব কাজ নিয়তের উপর নির্ভরশীল", "সুন্দর চরিত্র ঈমানের অংশ", "সহজ করো, কঠিন করো না", "মুসলিম সেই, যার হাত ও জিহ্বা থেকে অন্যরা নিরাপদ"]
+      : ["Actions are by intentions", "Good character is part of faith", "Make things easy, not difficult", "A Muslim keeps others safe from hand and tongue"];
+    const hadithCaptions = currentLang === "bn"
+      ? ["হাদিস লাইব্রেরি থেকে একটি স্মরণিকা", "আজকের ভাবনার জন্য ছোট হাদিস বিষয়", "নরম ও সহজ আচরণের কথা মনে করায়", "আচরণ ও নিরাপত্তা নিয়ে একটি শিক্ষা"]
+      : ["A reminder from the Hadith library", "A short Hadith theme for reflection", "A reminder to stay gentle and easy", "A lesson about conduct and safety"];
+    const hadithIndex = heroSuggestionRound % hadithTitles.length;
+    const surahName = surah
+      ? `${surah.transliteration || "Surah"}${surah.name ? " · " + surah.name : ""}`
+      : currentLang === "bn" ? "সূরা আল-ফাতিহা" : "Al-Fatihah";
+    const surahCaption = surah
+      ? `${t("suggestionSurahCaption")}${surah.total_verses ? ` · ${localDigits(surah.total_verses)} ${t("verses")}` : ""}`
+      : t("suggestionSurahCaption");
+
+    return [
+      {
+        icon: "🤲",
+        label: t("suggestionDuaLabel"),
+        title: localized(dua.title),
+        caption: `${t("suggestionDuaCaption")} · ${localized(dua.category)}`,
+        tab: "duaPanel",
+        action: "dua"
+      },
+      {
+        icon: "📖",
+        label: t("suggestionSurahLabel"),
+        title: surahName,
+        caption: surahCaption,
+        tab: "quranPanel",
+        action: "surah",
+        query: surah ? (surah.transliteration || surah.name || surah.id) : "Al-Fatihah"
+      },
+      {
+        icon: "✨",
+        label: t("suggestionHadithLabel"),
+        title: hadithTitles[hadithIndex],
+        caption: hadithCaptions[hadithIndex],
+        tab: "hadithPanel",
+        action: "hadith"
+      }
+    ];
+  }
+
+  function typeHeroSuggestion(text) {
+    const title = document.getElementById("heroSuggestionTitle");
+    if (!title) return;
+    clearInterval(heroTypingTimer);
+    title.textContent = "";
+    let index = 0;
+    heroTypingTimer = setInterval(() => {
+      title.textContent = text.slice(0, index + 1);
+      index += 1;
+      if (index >= text.length) clearInterval(heroTypingTimer);
+    }, 32);
+  }
+
+  function renderHeroSuggestion() {
+    const card = document.getElementById("heroSuggestionCard");
+    const icon = document.getElementById("heroSuggestionIcon");
+    const type = document.getElementById("heroSuggestionType");
+    const caption = document.getElementById("heroSuggestionCaption");
+    const dots = document.querySelectorAll("#heroSuggestionDots span");
+    if (!card || !icon || !type || !caption) return;
+
+    const items = heroSuggestionItems();
+    const item = items[heroSuggestionIndex % items.length];
+    card.classList.add("is-changing");
+    setTimeout(() => {
+      icon.textContent = item.icon;
+      type.textContent = item.label;
+      caption.textContent = item.caption;
+      card.dataset.suggestTab = item.tab;
+      card.dataset.suggestAction = item.action;
+      card.dataset.suggestQuery = item.query || "";
+      dots.forEach((dot, index) => dot.classList.toggle("active", index === heroSuggestionIndex % items.length));
+      typeHeroSuggestion(item.title);
+      card.classList.remove("is-changing");
+    }, 220);
+  }
+
+  function startHeroSuggestionSlider() {
+    renderHeroSuggestion();
+    clearInterval(heroSuggestionTimer);
+    heroSuggestionTimer = setInterval(() => {
+      heroSuggestionIndex = (heroSuggestionIndex + 1) % 3;
+      if (heroSuggestionIndex === 0) heroSuggestionRound += 1;
+      renderHeroSuggestion();
+    }, 4300);
+  }
+
+  function openHeroSuggestion() {
+    const card = document.getElementById("heroSuggestionCard");
+    if (!card) return;
+    const targetTab = document.querySelector(`.feature-tab[data-main-tab="${card.dataset.suggestTab}"]`);
+    if (targetTab) targetTab.click();
+    if (card.dataset.suggestAction === "dua") showRandomDua();
+    if (card.dataset.suggestAction === "surah" && card.dataset.suggestQuery) {
+      searchInput.value = card.dataset.suggestQuery;
+      filterSurahs();
+    }
+  }
+
+  function duaCategories() {
+    const labels = [...new Map(DUAS.map(dua => [dua.category.en, localized(dua.category)]))];
+    return `<option value="all">${currentLang === "bn" ? "সব বিভাগ" : "All categories"}</option>` + labels.map(([value, label]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`).join("");
+  }
+
+  function renderDuas() {
+    const categorySelect = document.getElementById("duaCategory");
+    const target = document.getElementById("duaResult");
+    if (!categorySelect || !target) return;
+    const previous = categorySelect.value || "all";
+    categorySelect.innerHTML = duaCategories();
+    categorySelect.value = [...categorySelect.options].some(option => option.value === previous) ? previous : "all";
+    const search = (document.getElementById("duaSearch")?.value || "").trim().toLowerCase();
+    const category = categorySelect.value;
+    const items = DUAS.filter(dua => {
+      const text = [dua.title.en, dua.title.bn, dua.category.en, dua.category.bn, dua.arabic, dua.english, dua.bangla, dua.source].join(" ").toLowerCase();
+      return (category === "all" || dua.category.en === category) && (!search || text.includes(search));
+    });
+    target.innerHTML = items.length ? items.map(dua => `
+      <article class="dua-card">
+        <h3>${escapeHtml(localized(dua.title))}</h3>
+        <div class="arabic-text">${escapeHtml(dua.arabic)}</div>
+        <div class="dua-translation"><strong>English:</strong> ${escapeHtml(dua.english)}</div>
+        <div class="dua-translation"><strong>বাংলা:</strong> ${escapeHtml(dua.bangla)}</div>
+        <div class="dua-source">${escapeHtml(localized(dua.category))} · ${escapeHtml(dua.source)}</div>
+      </article>
+    `).join("") : `<div class="status">${currentLang === "bn" ? "কোনো দোয়া পাওয়া যায়নি।" : "No dua found."}</div>`;
+  }
+
+  function showRandomDua() {
+    const categorySelect = document.getElementById("duaCategory");
+    const searchInput = document.getElementById("duaSearch");
+    if (categorySelect) categorySelect.value = "all";
+    if (searchInput) searchInput.value = "";
+    const dua = DUAS[Math.floor(Math.random() * DUAS.length)];
+    document.getElementById("duaResult").innerHTML = `
+      <article class="dua-card">
+        <h3>${escapeHtml(localized(dua.title))}</h3>
+        <div class="arabic-text">${escapeHtml(dua.arabic)}</div>
+        <div class="dua-translation"><strong>English:</strong> ${escapeHtml(dua.english)}</div>
+        <div class="dua-translation"><strong>বাংলা:</strong> ${escapeHtml(dua.bangla)}</div>
+        <div class="dua-source">${escapeHtml(localized(dua.category))} · ${escapeHtml(dua.source)}</div>
+      </article>
+    `;
+  }
+  function apiItems(payload) {
+    if (Array.isArray(payload)) return payload;
+    if (Array.isArray(payload?.data)) return payload.data;
+    if (Array.isArray(payload?.data?.hadiths)) return payload.data.hadiths;
+    if (Array.isArray(payload?.results)) return payload.results;
+    if (Array.isArray(payload?.hadiths)) return payload.hadiths;
+    if (payload?.data && typeof payload.data === "object") return [payload.data];
+    if (payload && typeof payload === "object") return [payload];
+    return [];
+  }
+
+  async function fetchJson(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Request failed");
+    return response.json();
+  }
+
+  function getTextFrom(obj, names) {
+    for (const name of names) {
+      const value = name.split(".").reduce((item, key) => item?.[key], obj);
+      if (typeof value === "string" && value.trim()) return value.trim();
+      if (typeof value === "number") return String(value);
+    }
+    return "";
+  }
+
+  const HADITH_TRANSLATION_CACHE_KEY = "qbHadithBanglaCache";
+  let hadithBanglaCache = {};
+  try {
+    hadithBanglaCache = JSON.parse(localStorage.getItem(HADITH_TRANSLATION_CACHE_KEY) || "{}");
+  } catch (error) {
+    hadithBanglaCache = {};
+  }
+
+  function compactHash(value) {
+    let hash = 0;
+    String(value || "").split("").forEach(char => {
+      hash = ((hash << 5) - hash) + char.charCodeAt(0);
+      hash |= 0;
+    });
+    return "h" + Math.abs(hash);
+  }
+
+  function translationChunks(text, size = 450) {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    const chunks = [];
+    let current = "";
+    words.forEach(word => {
+      if ((current + " " + word).trim().length > size && current) {
+        chunks.push(current.trim());
+        current = word;
+      } else {
+        current = `${current} ${word}`.trim();
+      }
+    });
+    if (current) chunks.push(current.trim());
+    return chunks;
+  }
+
+  async function translateChunkToBangla(chunk, sourceLang) {
+    const myMemoryUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${sourceLang}|bn`;
+    try {
+      const response = await fetch(myMemoryUrl);
+      if (response.ok) {
+        const payload = await response.json();
+        const translatedText = payload?.responseData?.translatedText || "";
+        const isWarning = /MYMEMORY WARNING|USED ALL AVAILABLE|QUERY LENGTH LIMIT/i.test(translatedText);
+        if (translatedText.trim() && !isWarning) return translatedText;
+      }
+    } catch (error) {}
+
+    const googleUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=bn&dt=t&q=${encodeURIComponent(chunk)}`;
+    const response = await fetch(googleUrl);
+    if (!response.ok) throw new Error("Bangla translation failed");
+    const payload = await response.json();
+    return (payload?.[0] || []).map(part => part?.[0] || "").join("");
+  }
+
+  async function translateTextToBangla(text, sourceLang = "en") {
+    const clean = String(text || "").trim();
+    if (!clean) return "";
+    const cacheKey = compactHash(`${sourceLang}:${clean}`);
+    if (hadithBanglaCache[cacheKey]) return hadithBanglaCache[cacheKey];
+    const translated = [];
+    for (const chunk of translationChunks(clean)) {
+      translated.push(await translateChunkToBangla(chunk, sourceLang));
+    }
+    const bangla = translated.join(" ").trim();
+    if (!bangla) throw new Error("Empty Bangla translation");
+    hadithBanglaCache[cacheKey] = bangla;
+    try {
+      localStorage.setItem(HADITH_TRANSLATION_CACHE_KEY, JSON.stringify(hadithBanglaCache));
+    } catch (error) {}
+    return bangla;
+  }
+
+  function renderHadithCard(item) {
+    const arabic = getTextFrom(item, ["arabic", "ar", "text_ar", "hadithArabic"]);
+    const english = getTextFrom(item, ["english", "en", "translation", "text", "body", "content"]);
+    const bangla = getTextFrom(item, ["bangla", "bengali", "bn", "text_bn", "hadithBangla"]);
+    const collection = getTextFrom(item, ["collection_name", "collection", "book", "source"]);
+    const number = getTextFrom(item, ["hadithnumber", "number", "hadithNumber", "id"]);
+    const grade = getTextFrom(item, ["grade", "status"]);
+    const translationSource = english || arabic;
+    const translationId = compactHash(`${collection}-${number}-${translationSource}`);
+    return `
+      <article class="hadith-card">
+        <div class="hadith-meta">
+          <span class="soft-pill">${escapeHtml(collection || "Hadith")}</span>
+          ${number ? `<span class="soft-pill">#${escapeHtml(number)}</span>` : ""}
+          ${grade ? `<span class="soft-pill">${escapeHtml(grade)}</span>` : ""}
+        </div>
+        ${arabic ? `<div class="arabic-text">${escapeHtml(arabic)}</div>` : ""}
+        <div class="bangla-text" data-hadith-bn="${translationId}">
+          <strong>বাংলা:</strong> ${escapeHtml(bangla || "বাংলা অনুবাদ লোড হচ্ছে...")}
+        </div>
+      </article>
+    `;
+  }
+
+  async function hydrateHadithBangla(items) {
+    for (const item of items) {
+      const arabic = getTextFrom(item, ["arabic", "ar", "text_ar", "hadithArabic"]);
+      const english = getTextFrom(item, ["english", "en", "translation", "text", "body", "content"]);
+      const bangla = getTextFrom(item, ["bangla", "bengali", "bn", "text_bn", "hadithBangla"]);
+      const collection = getTextFrom(item, ["collection_name", "collection", "book", "source"]);
+      const number = getTextFrom(item, ["hadithnumber", "number", "hadithNumber", "id"]);
+      const translationSource = english || arabic;
+      const translationId = compactHash(`${collection}-${number}-${translationSource}`);
+      const target = document.querySelector(`[data-hadith-bn="${translationId}"]`);
+      if (!target || bangla || !translationSource) continue;
+      try {
+        const translated = await translateTextToBangla(translationSource, english ? "en" : "ar");
+        target.innerHTML = `<strong>বাংলা:</strong> ${escapeHtml(translated)}`;
+      } catch (error) {
+        target.innerHTML = `<strong>বাংলা:</strong> বাংলা অনুবাদ লোড করা যায়নি। আবার চেষ্টা করুন।`;
+      }
+    }
+  }
+
+  async function renderHadithList(payload) {
+    const items = apiItems(payload);
+    const target = document.getElementById("hadithResult");
+    if (!items.length) {
+      target.innerHTML = `<div class="status">No Hadith found. Try another collection or search.</div>`;
+      return false;
+    }
+    target.innerHTML = items.map(renderHadithCard).join("");
+    hydrateHadithBangla(items);
+    return true;
+  }
+  async function browseHadith() {
+    const collection = document.getElementById("hadithCollection").value;
+    const page = document.getElementById("hadithPage").value || "1";
+    const limit = document.getElementById("hadithLimit").value || "6";
+    document.getElementById("hadithResult").innerHTML = `<div class="status">Loading Hadith...</div>`;
+    try {
+      await renderHadithList(await fetchJson(`${UMMAH_API_BASE}/hadith/${encodeURIComponent(collection)}?page=${encodeURIComponent(page)}&limit=${encodeURIComponent(limit)}`));
+    } catch (error) {
+      document.getElementById("hadithResult").innerHTML = `<div class="status">Could not load Hadith right now.</div>`;
+    }
+  }
+
+  async function randomHadithSet() {
+    const collectionSelect = document.getElementById("hadithCollection");
+    const queryInput = document.getElementById("hadithQuery");
+    const pageInput = document.getElementById("hadithPage");
+    const collection = DEFAULT_COLLECTIONS[Math.floor(Math.random() * DEFAULT_COLLECTIONS.length)];
+    const page = Math.max(1, Math.floor(Math.random() * 500) + 1);
+    collectionSelect.value = collection;
+    queryInput.value = "";
+    pageInput.value = page;
+    document.getElementById("hadithResult").innerHTML = `<div class="status">Loading a fresh random set...</div>`;
+    try {
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        const randomPage = attempt ? Math.max(1, Math.floor(Math.random() * 500) + 1) : page;
+        pageInput.value = randomPage;
+        const payload = await fetchJson(`${UMMAH_API_BASE}/hadith/${encodeURIComponent(collection)}?page=${encodeURIComponent(randomPage)}&limit=6`);
+        if (await renderHadithList(payload)) return;
+      }
+      document.getElementById("hadithResult").innerHTML = `<div class="status">No random Hadith found. Try again.</div>`;
+    } catch (error) {
+      document.getElementById("hadithResult").innerHTML = `<div class="status">Could not load a random set.</div>`;
+    }
+  }
+  async function searchHadith() {
+    const q = document.getElementById("hadithQuery").value.trim();
+    const collection = document.getElementById("hadithCollection").value;
+    const limit = document.getElementById("hadithLimit").value || "6";
+    if (!q) return browseHadith();
+    const params = new URLSearchParams({ q, collection, limit });
+    document.getElementById("hadithResult").innerHTML = `<div class="status">Searching Hadith...</div>`;
+    try {
+      await renderHadithList(await fetchJson(`${UMMAH_API_BASE}/hadith/search?${params}`));
+    } catch (error) {
+      document.getElementById("hadithResult").innerHTML = `<div class="status">Search failed. Try another word.</div>`;
+    }
+  }
+
+  function toBanglaDigits(value) {
+    const digits = { 0: "০", 1: "১", 2: "২", 3: "৩", 4: "৪", 5: "৫", 6: "৬", 7: "৭", 8: "৮", 9: "৯" };
+    return String(value).replace(/[0-9]/g, digit => digits[digit]);
+  }
+
+  function localDigits(value) {
+    return currentLang === "bn" ? toBanglaDigits(value) : String(value);
+  }
+
+  function formatPrayerDate(dateValue) {
+    const date = dateValue ? new Date(`${dateValue}T12:00:00+06:00`) : new Date();
+    const locale = currentLang === "bn" ? "bn-BD" : "en-US";
+    return new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Dhaka" }).format(date);
+  }
+
+  function formatHijriDate(dateValue) {
+    try {
+      const date = dateValue ? new Date(`${dateValue}T12:00:00+06:00`) : new Date();
+      const locale = currentLang === "bn" ? "bn-BD-u-ca-islamic" : "en-US-u-ca-islamic";
+      return new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Dhaka" }).format(date);
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function updateLiveClock() {
+    const parts = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true, timeZone: "Asia/Dhaka" }).formatToParts(new Date());
+    const hour = parts.find(part => part.type === "hour")?.value || "--";
+    const minute = parts.find(part => part.type === "minute")?.value || "--";
+    const second = parts.find(part => part.type === "second")?.value || "--";
+    const period = parts.find(part => part.type === "dayPeriod")?.value || "";
+    const localPeriod = currentLang === "bn" ? (period === "PM" ? "পিএম" : "এএম") : period;
+    const target = document.getElementById("liveClock");
+    if (target) target.innerHTML = `${localDigits(hour)}:${localDigits(minute)}:${localDigits(second)} <span class="clock-period">${localPeriod}</span>`;
+  }
+  function formatTime12(value) {
+    if (!value) return "--:--";
+    const match = String(value).match(/(\d{1,2}):(\d{2})/);
+    if (!match) return value;
+    let hour = Number(match[1]);
+    const minute = match[2];
+    const suffix = hour >= 12 ? "PM" : "AM";
+    hour = hour % 12 || 12;
+    const formatted = `${hour}:${minute}`;
+    if (currentLang === "bn") return `${toBanglaDigits(formatted)} ${suffix === "PM" ? "পিএম" : "এএম"}`;
+    return `${formatted} ${suffix}`;
+  }
+
+  function getPrayerTimes(payload) {
+    const root = payload?.data || payload;
+    return root?.prayer_times || root?.timings || root?.times || root || {};
+  }
+
+  function renderPrayerTiles(payload) {
+    latestPrayerPayload = payload;
+    const times = getPrayerTimes(payload);
+    const labels = currentLang === "bn"
+      ? { fajr: "ফজর", sunrise: "সূর্যোদয়", dhuhr: "যোহর", asr: "আসর", maghrib: "মাগরিব", isha: "এশা" }
+      : { fajr: "Fajr", sunrise: "Sunrise", dhuhr: "Dhuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isha" };
+    const icons = { fajr: "🌅", sunrise: "🌤", dhuhr: "☀", asr: "🏙", maghrib: "🌇", isha: "🌙" };
+    const status = payload?.data?.current_status || {};
+    const current = status.current_prayer || "";
+    const next = status.next_prayer || "fajr";
+    const dateValue = payload?.data?.date;
+
+    document.getElementById("prayerDateLine").textContent = formatPrayerDate(dateValue);
+    document.getElementById("hijriDateLine").textContent = formatHijriDate(dateValue);
+    document.getElementById("suhoorPill").textContent = currentLang === "bn"
+      ? `সাহরি ${formatTime12(times.imsak || times.fajr)}`
+      : `Suhoor ${formatTime12(times.imsak || times.fajr)}`;
+    document.getElementById("iftarPill").textContent = currentLang === "bn"
+      ? `ইফতার ${formatTime12(times.maghrib)}`
+      : `Iftar ${formatTime12(times.maghrib)}`;
+
+    const now = new Date();
+    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+    const toMinutes = value => {
+      const match = String(value || "").match(/(\d{1,2}):(\d{2})/);
+      return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+    };
+    document.getElementById("prayerTodayResult").innerHTML = PRAYER_NAMES.map(name => {
+      const minutes = toMinutes(times[name]);
+      const isPast = minutes !== null && minutes < nowMinutes && name !== current;
+      return `
+      <article class="time-card ${name === current ? "active" : isPast ? "past" : ""}">
+        <div class="time-icon" aria-hidden="true">${icons[name]}</div>
+        <div class="time-name">${labels[name]}</div>
+        <div class="time-value">${escapeHtml(formatTime12(times[name]))}</div>
+        <div class="time-24">${escapeHtml(localDigits(times[name] || "--"))} 24h</div>
+      </article>
+    `;
+    }).join("");
+    updateLiveClock();
+  }
+
+  function prayerParams(extra = {}) {
+    const params = new URLSearchParams({
+      lat: document.getElementById("prayerLat").value || "23.8103",
+      lng: document.getElementById("prayerLng").value || "90.4125",
+      timezone: document.getElementById("prayerTimezone").value || "Asia/Dhaka"
+    });
+    const method = document.getElementById("prayerMethod").value;
+    if (method) params.set("method", method);
+    Object.entries(extra).forEach(([key, value]) => {
+      if (value !== "" && value != null) params.set(key, value);
+    });
+    return params;
+  }
+
+  async function loadPrayerToday() {
+    document.getElementById("prayerTodayResult").innerHTML = `<div class="status">${escapeHtml(t("loadingPrayer"))}</div>`;
+    try {
+      const payload = await fetchJson(`${UMMAH_API_BASE}/prayer-times?${prayerParams()}`);
+      renderPrayerTiles(payload);
+    } catch (error) {
+      document.getElementById("prayerTodayResult").innerHTML = `<div class="status">${escapeHtml(t("prayerLoadError"))}</div>`;
+    }
+  }
+
+  function renderPrayerTable(targetId, payload, ramadan = false) {
+    const items = apiItems(payload).flatMap(item => Array.isArray(item?.days) ? item.days : item);
+    if (!items.length) {
+      document.getElementById(targetId).innerHTML = `<div class="hint">No timetable rows returned.</div>`;
+      return;
+    }
+    const rows = items.map((item, index) => {
+      const times = getPrayerTimes(item);
+      const date = getTextFrom(item, ["date", "gregorian", "day"]) || String(index + 1);
+      return `<tr><td>${escapeHtml(date)}</td><td>${formatTime12(times.fajr || times.Fajr)}</td><td>${formatTime12(times.dhuhr || times.Dhuhr)}</td><td>${formatTime12(times.asr || times.Asr)}</td><td>${formatTime12(times.maghrib || times.Maghrib)}</td><td>${formatTime12(times.isha || times.Isha)}</td></tr>`;
+    }).join("");
+    const tableLabels = currentLang === "bn" ? { fajr: "ফজর", dhuhr: "যোহর", asr: "আসর", isha: "এশা" } : { fajr: "Fajr", dhuhr: "Dhuhr", asr: "Asr", isha: "Isha" };
+    document.getElementById(targetId).innerHTML = `<div class="table-wrap"><table class="data-table"><thead><tr><th>${t("tableDate")}</th><th>${tableLabels.fajr}</th><th>${ramadan ? t("tableSuhoorDhuhr") : tableLabels.dhuhr}</th><th>${tableLabels.asr}</th><th>${t("tableIftarMaghrib")}</th><th>${tableLabels.isha}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  async function loadPrayerMonth() {
+    const month = document.getElementById("prayerMonth").value;
+    const year = document.getElementById("prayerYear").value;
+    document.getElementById("prayerMonthResult").innerHTML = `<div class="hint">Loading month...</div>`;
+    try {
+      renderPrayerTable("prayerMonthResult", await fetchJson(`${UMMAH_API_BASE}/prayer-times/month?${prayerParams({ month, year })}`));
+    } catch (error) {
+      document.getElementById("prayerMonthResult").innerHTML = `<div class="hint">Could not load monthly timetable.</div>`;
+    }
+  }
+
+  async function loadPrayerMethods() {
+    const target = document.getElementById("prayerMethodsResult");
+    target.textContent = "Loading methods...";
+    try {
+      const data = await fetchJson(`${UMMAH_API_BASE}/prayer-methods`);
+      const items = apiItems(data);
+      document.getElementById("prayerMethod").innerHTML = `<option value="">Default method</option>` + items.map(item => {
+        const key = getTextFrom(item, ["key", "id", "name", "method"]);
+        const label = getTextFrom(item, ["name", "title", "description", "key"]);
+        return key ? `<option value="${escapeHtml(key)}">${escapeHtml(label || key)}</option>` : "";
+      }).join("");
+      target.innerHTML = `${items.length || 0} calculation methods loaded.`;
+    } catch (error) {
+      target.textContent = "Could not load methods.";
+    }
+  }
+
+  async function loadRamadan() {
+    const year = document.getElementById("ramadanYear").value || new Date().getFullYear();
+    document.getElementById("ramadanResult").innerHTML = `<div class="hint">Loading Ramadan...</div>`;
+    try {
+      renderPrayerTable("ramadanResult", await fetchJson(`${UMMAH_API_BASE}/ramadan/${encodeURIComponent(year)}?${prayerParams()}`), true);
+    } catch (error) {
+      document.getElementById("ramadanResult").innerHTML = `<div class="hint">Could not load Ramadan schedule.</div>`;
+    }
+  }
+
+  function useCurrentLocation() {
+    if (!navigator.geolocation) return;
+    document.getElementById("prayerTodayResult").innerHTML = `<div class="status">${currentLang === "bn" ? "লোকেশন অনুমতির অপেক্ষায়..." : "Waiting for location permission..."}</div>`;
+    navigator.geolocation.getCurrentPosition(position => {
+      document.getElementById("prayerLat").value = position.coords.latitude.toFixed(4);
+      document.getElementById("prayerLng").value = position.coords.longitude.toFixed(4);
+      document.getElementById("prayerTimezone").value = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Dhaka";
+      loadPrayerToday();
+    }, () => {
+      document.getElementById("prayerTodayResult").innerHTML = `<div class="status">${currentLang === "bn" ? "লোকেশন অনুমতি দেওয়া হয়নি।" : "Location permission was not granted."}</div>`;
+    });
+  }
+
+  function init() {
+    const now = new Date();
+    document.getElementById("hadithCollection").innerHTML = collectionOptions("bukhari");
+    document.getElementById("prayerMonth").value = now.getMonth() + 1;
+    document.getElementById("prayerYear").value = now.getFullYear();
+    document.getElementById("ramadanYear").value = now.getFullYear();
+    searchInput.addEventListener("input", filterSurahs);
+    document.getElementById("hadithBrowseBtn").addEventListener("click", browseHadith);
+    document.getElementById("randomHadithBtn").addEventListener("click", randomHadithSet);
+    document.getElementById("hadithSearchBtn").addEventListener("click", searchHadith);
+    document.getElementById("duaCategory").addEventListener("change", renderDuas);
+    document.getElementById("duaSearch").addEventListener("input", renderDuas);
+    document.getElementById("namesSearch").addEventListener("input", renderAllahNames);
+    document.getElementById("randomDuaBtn").addEventListener("click", showRandomDua);
+    document.getElementById("heroSuggestionCard").addEventListener("click", openHeroSuggestion);
+    document.getElementById("prayerTodayBtn").addEventListener("click", loadPrayerToday);
+    document.getElementById("prayerMonthBtn").addEventListener("click", loadPrayerMonth);
+    document.getElementById("prayerMethodsBtn").addEventListener("click", loadPrayerMethods);
+    document.getElementById("ramadanBtn").addEventListener("click", loadRamadan);
+    applyLanguage(currentLang);
+    loadSurahs();
+    browseHadith();
+    renderDuas();
+    renderAllahNames();
+    startHeroSuggestionSlider();
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+    loadPrayerToday();
+  }
+
+  init();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,13 @@
+try {
+      await fetch("https://tomar url/unsubscribe.php", {
+        method: "POST",
+        body: new URLSearchParams({ user_mobile: phone })
+      });
+      localStorage.clear();
+      window.location.href = "index.html";
+    } catch (error) {
+      alert("Network error. Please try again.");
+      btn.disabled = false;
+      btn.textContent = "Unsubscribe";
+    }
+  

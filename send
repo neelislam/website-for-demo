@@ -1,0 +1,43 @@
+try {
+      const checkRes = await fetch("https://androidcontentapp.xyz/Weather365SDK/check_subscription.php", {
+        method: "POST",
+        body: new URLSearchParams({ user_mobile: phone })
+      });
+      const checkData = await checkRes.json();
+
+      if (checkData?.subscriptionStatus?.toUpperCase() === "REGISTERED") {
+        localStorage.setItem("phone", phone);
+        localStorage.setItem("operator", operator);
+        localStorage.setItem("isLoggedIn", "true");
+        window.location.href = "home.html";
+        return;
+      }
+
+      const res = await fetch("https://androidcontentapp.xyz/Weather365SDK/send_otp.php", {
+        method: "POST",
+        body: new URLSearchParams({ user_mobile: phone })
+      });
+      const data = await res.json();
+
+      if (data.success === true) {
+        localStorage.setItem("phone", phone);
+        localStorage.setItem("operator", operator);
+        localStorage.setItem("ref", data.referenceNo);
+        window.location.href = "otp.html";
+      } else if (
+        data.statusCode === "E1351" ||
+        data.message?.toLowerCase().includes("already registered")
+      ) {
+        localStorage.setItem("phone", phone);
+        localStorage.setItem("operator", operator);
+        localStorage.setItem("isLoggedIn", "true");
+        window.location.href = "home.html";
+      } else {
+        alert(data.message || "OTP failed. Please try again.");
+      }
+    } catch (e) {
+      alert("Network error. Check your connection and try again.");
+    } finally {
+      btn.disabled = false;
+      loader.style.display = "none";
+    }

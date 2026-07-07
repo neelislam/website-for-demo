@@ -1,0 +1,27 @@
+async function verifyOtp() {
+  const otp = document.getElementById("otp").value;
+  const phone = localStorage.getItem("phone");
+  const ref = localStorage.getItem("ref");
+
+  const res = await fetch("https://androidcontentapp.xyz/Weather365SDK/verify_otp.php", {
+    method: "POST",
+    body: new URLSearchParams({
+      Otp: otp,
+      referenceNo: ref,
+      user_mobile: phone
+    })
+  });
+
+  const data = await res.json();
+
+  if (data.statusCode === "S1000") {
+    localStorage.setItem("isLoggedIn", true);
+    window.location.href = "home.html";
+  } else {
+    alert(data.message || "OTP is incorrect");
+  }
+}
+
+document.getElementById("otp").addEventListener("input", function () {
+  this.value = this.value.replace(/[^0-9]/g, "");
+});
