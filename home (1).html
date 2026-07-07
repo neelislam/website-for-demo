@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alokito Quran</title>
+<script>
+  (function () {
+    try {
+      if (localStorage.getItem("qbTheme") !== "light") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  })();
+</script>
 <style>
   :root {
     --font: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
@@ -1519,6 +1528,292 @@
   .soft-pill {
     background: linear-gradient(135deg, #e9eefa, #f6f8fc);
   }
+
+  /* Theme toggle + dark mode */
+  .theme-toggle {
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  /* ===== Layout redesign · left glass app-rail shell ===== */
+  .app {
+    display: grid;
+    grid-template-columns: 268px minmax(0, 1fr);
+    grid-template-areas:
+      "top  top"
+      "hero hero"
+      "side main";
+    column-gap: 20px;
+    row-gap: 16px;
+    align-items: start;
+  }
+
+  .topbar { grid-area: top; margin-bottom: 0; }
+  .hero   { grid-area: hero; margin: 0; }
+  .feature-nav { grid-area: side; }
+  .panel  { grid-area: main; margin: 0; }
+
+  .feature-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    position: sticky;
+    top: 14px;
+    align-self: start;
+  }
+
+  .feature-nav .feature-tab {
+    grid-column: auto;
+    width: 100%;
+    position: relative;
+  }
+
+  /* Active tab gets a left accent bar instead of a bottom underline */
+  .feature-nav .feature-tab.active::after {
+    inset: 12px auto 12px 0;
+    width: 4px;
+    height: auto;
+    border-radius: 0 999px 999px 0;
+  }
+
+  @media (max-width: 920px) {
+    .app {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "top"
+        "hero"
+        "side"
+        "main";
+    }
+    .feature-nav {
+      position: static;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .feature-nav .feature-tab {
+      min-width: 210px;
+      flex: 0 0 auto;
+    }
+    .feature-nav .feature-tab.active::after {
+      inset: auto 14px 0 14px;
+      width: auto;
+      height: 4px;
+      border-radius: 999px 999px 0 0;
+    }
+  }
+
+  /* ===== Dark Yellow · Apple "Liquid Glass" theme ===== */
+  html[data-theme="dark"] {
+    --ink: #f5edd6;
+    --muted: #c3b184;
+    --cedar: #ffe3a0;
+    --soft: #2a2411;
+    --paper: #100d06;
+    --card: rgba(34, 29, 15, 0.42);
+    --line: rgba(255, 214, 110, 0.16);
+    --gold: #ffd257;
+    --amber: #ffe08a;
+    --jade: #f2c14e;
+    --glass-fill: rgba(30, 25, 12, 0.30);
+    --glass-line: rgba(255, 242, 210, 0.32);
+    --glass-sheen: inset 0 1.5px 0.5px rgba(255, 248, 225, 0.60), inset 0 -16px 26px rgba(0, 0, 0, 0.14);
+    --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.50);
+  }
+
+  /* Warm dark-yellow canvas so the frosted glass has colour to refract */
+  html[data-theme="dark"] body {
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255, 198, 71, 0.22), transparent 30%),
+      radial-gradient(circle at 88% 4%, rgba(214, 160, 40, 0.18), transparent 32%),
+      radial-gradient(circle at 72% 94%, rgba(120, 92, 20, 0.24), transparent 42%),
+      linear-gradient(90deg, rgba(255, 214, 110, 0.03) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(255, 214, 110, 0.03) 1px, transparent 1px),
+      linear-gradient(150deg, #14110a 0%, #100d06 48%, #17130a 100%);
+    background-size: auto, auto, auto, 34px 34px, 34px 34px, auto;
+  }
+
+  /* Bright ambient light that sits BEHIND the glass so the blur has colour
+     to refract — without this, frosted glass is invisible on a dark canvas. */
+  html[data-theme="dark"] body::before {
+    content: "";
+    position: fixed;
+    inset: -12%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(34% 30% at 16% 18%, rgba(255, 196, 64, 0.60), transparent 70%),
+      radial-gradient(32% 30% at 82% 12%, rgba(255, 138, 36, 0.42), transparent 70%),
+      radial-gradient(42% 40% at 80% 80%, rgba(224, 158, 34, 0.52), transparent 72%),
+      radial-gradient(40% 40% at 26% 90%, rgba(150, 100, 20, 0.48), transparent 72%);
+    filter: saturate(125%);
+  }
+
+  /* Core Liquid Glass material: translucency + blur + saturate + rim + sheen */
+  html[data-theme="dark"] .topbar,
+  html[data-theme="dark"] .panel,
+  html[data-theme="dark"] .feature-tab,
+  html[data-theme="dark"] .surah-card,
+  html[data-theme="dark"] .hadith-card,
+  html[data-theme="dark"] .dua-card,
+  html[data-theme="dark"] .name-card,
+  html[data-theme="dark"] .side-card,
+  html[data-theme="dark"] .prayer-card,
+  html[data-theme="dark"] .table-wrap,
+  html[data-theme="dark"] .time-card,
+  html[data-theme="dark"] .status,
+  html[data-theme="dark"] .empty,
+  html[data-theme="dark"] .next-prayer,
+  html[data-theme="dark"] .ghost-btn,
+  html[data-theme="dark"] .language-select,
+  html[data-theme="dark"] .icon-btn,
+  html[data-theme="dark"] .search-box,
+  html[data-theme="dark"] .select-box,
+  html[data-theme="dark"] .small-input,
+  html[data-theme="dark"] .city-input,
+  html[data-theme="dark"] .round-action {
+    background: linear-gradient(180deg, rgba(255, 244, 214, 0.16), rgba(38, 31, 15, 0.06) 44%, rgba(18, 15, 8, 0.14));
+    -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+    backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+    border: 1px solid var(--glass-line);
+    box-shadow: var(--glass-shadow), var(--glass-sheen);
+    color: #f5edd6;
+  }
+
+  html[data-theme="dark"] .topbar {
+    background: linear-gradient(180deg, rgba(255, 244, 214, 0.15), rgba(30, 25, 13, 0.34));
+  }
+
+  html[data-theme="dark"] .panel {
+    background: linear-gradient(180deg, rgba(255, 244, 214, 0.10), rgba(26, 21, 11, 0.30));
+  }
+
+  /* Near-clear glass content cards (Apple-style, mostly transparent) */
+  html[data-theme="dark"] .surah-card,
+  html[data-theme="dark"] .hadith-card,
+  html[data-theme="dark"] .dua-card,
+  html[data-theme="dark"] .name-card,
+  html[data-theme="dark"] .time-card,
+  html[data-theme="dark"] .side-card,
+  html[data-theme="dark"] .prayer-card,
+  html[data-theme="dark"] .table-wrap {
+    background: linear-gradient(180deg, rgba(255, 246, 220, 0.11), rgba(255, 255, 255, 0.015) 46%, rgba(255, 255, 255, 0.02));
+    -webkit-backdrop-filter: blur(30px) saturate(190%) brightness(1.08);
+    backdrop-filter: blur(30px) saturate(190%) brightness(1.08);
+  }
+
+  html[data-theme="dark"] .panel-head {
+    background: linear-gradient(135deg, rgba(255, 210, 87, 0.10), rgba(34, 29, 15, 0.28));
+    border-bottom: 1px solid rgba(255, 214, 110, 0.12);
+  }
+
+  html[data-theme="dark"] .feature-tab.active {
+    background: linear-gradient(135deg, rgba(255, 210, 87, 0.28), rgba(34, 29, 15, 0.42));
+    border-color: rgba(255, 210, 87, 0.55);
+    box-shadow:
+      0 12px 34px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 236, 176, 0.30),
+      0 0 0 1px rgba(255, 210, 87, 0.22);
+  }
+
+  html[data-theme="dark"] .feature-tab.active::after {
+    background: linear-gradient(90deg, #ffd257, #e8b23a, #ffe08a);
+  }
+
+  /* Warm the hero image + suggestion panel to match the gold theme */
+  html[data-theme="dark"] .hero {
+    background:
+      linear-gradient(115deg, rgba(20, 15, 6, 0.92), rgba(64, 46, 10, 0.80) 48%, rgba(122, 90, 20, 0.45)),
+      linear-gradient(180deg, rgba(255, 214, 110, 0.10), rgba(255, 255, 255, 0)),
+      url("https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-position: center;
+    border-color: rgba(255, 214, 110, 0.18);
+  }
+
+  /* Gold gradient accents: badges, primary buttons, feature icons, brand mark */
+  html[data-theme="dark"] .primary-btn,
+  html[data-theme="dark"] .surah-number,
+  html[data-theme="dark"] .name-number,
+  html[data-theme="dark"] .meal-pill,
+  html[data-theme="dark"] .feature-icon,
+  html[data-theme="dark"] .brand-mark {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0) 46%),
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.34), transparent 38%),
+      linear-gradient(135deg, #7a5c12, #e8b23a 55%, #ffd257);
+    box-shadow:
+      0 12px 26px rgba(184, 134, 11, 0.42),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.60),
+      inset 0 -6px 12px rgba(120, 80, 8, 0.35);
+    color: #241c05;
+  }
+
+  html[data-theme="dark"] .primary-btn {
+    color: #241c05;
+    font-weight: 900;
+  }
+
+  html[data-theme="dark"] .feature-tab .feature-icon,
+  html[data-theme="dark"] .feature-tab:nth-child(2) .feature-icon,
+  html[data-theme="dark"] .feature-tab:nth-child(3) .feature-icon,
+  html[data-theme="dark"] .feature-tab:nth-child(4) .feature-icon,
+  html[data-theme="dark"] .feature-tab:nth-child(5) .feature-icon {
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.34), transparent 38%),
+      linear-gradient(135deg, #7a5c12, #e8b23a 55%, #ffd257);
+    box-shadow: 0 12px 22px rgba(184, 134, 11, 0.30);
+  }
+
+  html[data-theme="dark"] .stat-pill {
+    border-color: rgba(255, 210, 87, 0.30);
+    background: rgba(255, 214, 110, 0.10);
+  }
+
+  html[data-theme="dark"] .prayer-note {
+    background: rgba(255, 210, 87, 0.10);
+    border-color: rgba(255, 210, 87, 0.28);
+    color: #ffd98a;
+  }
+
+  html[data-theme="dark"] .soft-pill {
+    background: rgba(255, 214, 110, 0.12);
+    border: 1px solid rgba(255, 214, 110, 0.20);
+    color: #ffe08a;
+  }
+
+  html[data-theme="dark"] .live-clock {
+    color: #ffd257;
+    text-shadow: 0 8px 26px rgba(255, 210, 87, 0.25);
+  }
+
+  html[data-theme="dark"] .data-table th {
+    color: #ffd98a;
+    border-color: rgba(255, 214, 110, 0.16);
+  }
+
+  html[data-theme="dark"] .data-table td {
+    border-color: rgba(255, 214, 110, 0.10);
+  }
+
+  html[data-theme="dark"] .arabic-text,
+  html[data-theme="dark"] .allah-name-ar {
+    color: #ffe08a;
+  }
+
+  html[data-theme="dark"] .name-meaning,
+  html[data-theme="dark"] .name-meaning-bn,
+  html[data-theme="dark"] .bangla-text,
+  html[data-theme="dark"] .dua-translation,
+  html[data-theme="dark"] .time-value {
+    color: #f5edd6;
+  }
+
+  html[data-theme="dark"] .brand-sub {
+    color: #c3b184;
+  }
 </style>
 </head>
 <body>
@@ -1540,6 +1835,7 @@
       </span>
     </a>
     <div class="top-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
       <select class="language-select" id="languageSelect" aria-label="Language">
         <option value="en">English</option>
         <option value="bn">বাংলা</option>
@@ -1766,6 +2062,29 @@
 </main>
 
 <script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("themeToggle");
+    function applyTheme(theme) {
+      var dark = theme === "dark";
+      if (dark) root.setAttribute("data-theme", "dark");
+      else root.removeAttribute("data-theme");
+      try { localStorage.setItem("qbTheme", theme); } catch (e) {}
+      if (btn) {
+        btn.textContent = dark ? "☀️" : "🌙";
+        btn.setAttribute("aria-pressed", String(dark));
+      }
+    }
+    var stored = "dark";
+    try { if (localStorage.getItem("qbTheme") === "light") stored = "light"; } catch (e) {}
+    applyTheme(stored);
+    if (btn) {
+      btn.addEventListener("click", function () {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+    }
+  })();
+
   const QURAN_DATA_URL = "https://cdn.jsdelivr.net/gh/saikothasan/quran-api@main/public/quran_bn.json";
   const UMMAH_API_BASE = "https://ummahapi.com/api";
   const content = document.getElementById("content");

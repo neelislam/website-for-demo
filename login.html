@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alokito Quran | Quran, Hadith, Prayer and Dua</title>
+<script>
+  (function () {
+    try {
+      if (localStorage.getItem("qbTheme") !== "light") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  })();
+</script>
 <style>
   :root {
     --font: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
@@ -799,6 +808,219 @@
       grid-template-columns: 1fr;
     }
   }
+
+  /* Theme toggle + dark mode */
+  .theme-toggle {
+    min-width: 44px;
+    padding: 0 12px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  /* ===== Layout redesign · centered marketing alignment ===== */
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+  .hero-copy .kicker,
+  .hero-stats {
+    justify-content: center;
+  }
+  .hero-copy h1,
+  .hero-text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-head {
+    justify-content: center;
+    text-align: center;
+  }
+  .section-head .kicker {
+    justify-content: center;
+  }
+  .section-copy {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .login-copy {
+    text-align: center;
+  }
+  .login-copy .kicker {
+    justify-content: center;
+  }
+  .login-copy p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ===== Dark Yellow · Apple "Liquid Glass" theme ===== */
+  html[data-theme="dark"] {
+    --ink: #f5edd6;
+    --muted: #c3b184;
+    --line: rgba(255, 214, 110, 0.16);
+    --card: rgba(34, 29, 15, 0.42);
+    --paper: #100d06;
+    --cream: #100d06;
+    --saffron: #ffd257;
+    --line: rgba(255, 242, 210, 0.32);
+    --glass-fill: rgba(30, 25, 12, 0.30);
+    --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.50);
+    --glass-sheen: inset 0 1.5px 0.5px rgba(255, 248, 225, 0.60), inset 0 -16px 26px rgba(0, 0, 0, 0.14);
+  }
+
+  html[data-theme="dark"] body {
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255, 198, 71, 0.22), transparent 30%),
+      radial-gradient(circle at 88% 6%, rgba(214, 160, 40, 0.18), transparent 32%),
+      radial-gradient(circle at 74% 96%, rgba(120, 92, 20, 0.22), transparent 42%),
+      linear-gradient(90deg, rgba(255, 214, 110, 0.03) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(255, 214, 110, 0.03) 1px, transparent 1px),
+      linear-gradient(150deg, #14110a 0%, #100d06 48%, #17130a 100%);
+    background-size: auto, auto, auto, 36px 36px, 36px 36px, auto;
+  }
+
+  /* Bright ambient light behind the glass so the blur has colour to refract */
+  html[data-theme="dark"] body::before {
+    content: "";
+    position: fixed;
+    inset: -12%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(34% 30% at 16% 18%, rgba(255, 196, 64, 0.60), transparent 70%),
+      radial-gradient(32% 30% at 82% 12%, rgba(255, 138, 36, 0.42), transparent 70%),
+      radial-gradient(42% 40% at 80% 80%, rgba(224, 158, 34, 0.52), transparent 72%),
+      radial-gradient(40% 40% at 26% 90%, rgba(150, 100, 20, 0.48), transparent 72%);
+    filter: saturate(125%);
+  }
+
+  /* Liquid Glass surfaces */
+  html[data-theme="dark"] .navbar,
+  html[data-theme="dark"] .hero-panel,
+  html[data-theme="dark"] .section,
+  html[data-theme="dark"] .login-card,
+  html[data-theme="dark"] .mini-card,
+  html[data-theme="dark"] .flow-step,
+  html[data-theme="dark"] .feature-card,
+  html[data-theme="dark"] .nav-links a,
+  html[data-theme="dark"] .language-select,
+  html[data-theme="dark"] .ghost-btn,
+  html[data-theme="dark"] .phone-wrap,
+  html[data-theme="dark"] .operator span {
+    background: linear-gradient(180deg, rgba(255, 244, 214, 0.16), rgba(38, 31, 15, 0.06) 44%, rgba(18, 15, 8, 0.14));
+    -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+    backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+    border: 1px solid var(--line);
+    box-shadow: var(--glass-shadow), var(--glass-sheen);
+    color: #f5edd6;
+  }
+
+  html[data-theme="dark"] .navbar {
+    background: linear-gradient(180deg, rgba(255, 244, 214, 0.15), rgba(30, 25, 13, 0.34));
+  }
+
+  html[data-theme="dark"] .login-card {
+    background: linear-gradient(180deg, rgba(255, 244, 214, 0.12), rgba(26, 21, 11, 0.32));
+  }
+
+  html[data-theme="dark"] .daily-card {
+    background: linear-gradient(145deg, rgba(255, 210, 87, 0.12), rgba(34, 29, 15, 0.42));
+    box-shadow: var(--glass-shadow), var(--glass-sheen);
+  }
+
+  /* Warm the hero + login image panels to gold */
+  html[data-theme="dark"] .hero-copy {
+    background:
+      linear-gradient(120deg, rgba(20, 15, 6, 0.94), rgba(64, 46, 10, 0.82) 52%, rgba(122, 90, 20, 0.5)),
+      url("https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1500&q=80");
+    background-position: center;
+    background-size: cover;
+  }
+
+  html[data-theme="dark"] .login-copy {
+    background:
+      linear-gradient(135deg, rgba(20, 15, 6, 0.92), rgba(92, 68, 14, 0.74)),
+      url("https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1200&q=80");
+    background-size: cover;
+    background-position: center;
+  }
+
+  html[data-theme="dark"] .prefix {
+    background: rgba(255, 210, 87, 0.14);
+    border-right: 1.5px solid rgba(255, 214, 110, 0.18);
+    color: #ffe3a0;
+  }
+
+  html[data-theme="dark"] .operator input:checked + span {
+    background: linear-gradient(135deg, rgba(255, 210, 87, 0.30), rgba(34, 29, 15, 0.5));
+    border-color: rgba(255, 210, 87, 0.55);
+    color: #ffe3a0;
+  }
+
+  /* Gold gradient: brand mark, buttons, icon tiles, step numbers */
+  html[data-theme="dark"] .brand-mark,
+  html[data-theme="dark"] .primary-btn,
+  html[data-theme="dark"] .submit-btn,
+  html[data-theme="dark"] .mini-icon,
+  html[data-theme="dark"] .feature-icon,
+  html[data-theme="dark"] .step-number {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0) 46%),
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.34), transparent 38%),
+      linear-gradient(135deg, #7a5c12, #e8b23a 55%, #ffd257);
+    box-shadow:
+      0 12px 26px rgba(184, 134, 11, 0.42),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.60),
+      inset 0 -6px 12px rgba(120, 80, 8, 0.35);
+    color: #241c05;
+  }
+
+  html[data-theme="dark"] .charge-box {
+    background: rgba(255, 210, 87, 0.10);
+    border-color: rgba(255, 210, 87, 0.30);
+  }
+
+  html[data-theme="dark"] .charge-icon {
+    background: rgba(255, 210, 87, 0.18);
+    color: #ffd98a;
+  }
+
+  html[data-theme="dark"] .charge-text {
+    color: #d8c69f;
+  }
+
+  html[data-theme="dark"] .stat-pill {
+    border-color: rgba(255, 210, 87, 0.28);
+    background: rgba(255, 214, 110, 0.10);
+  }
+
+  html[data-theme="dark"] .footer {
+    background: rgba(28, 24, 12, 0.85);
+    border-color: rgba(255, 214, 110, 0.14);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  html[data-theme="dark"] input[type="tel"] {
+    color: #f5edd6;
+  }
+
+  /* Warm gold headings + nav text */
+  html[data-theme="dark"] .brand-title,
+  html[data-theme="dark"] label,
+  html[data-theme="dark"] .section-title,
+  html[data-theme="dark"] .daily-card h2,
+  html[data-theme="dark"] .mini-card strong,
+  html[data-theme="dark"] .login-card h2,
+  html[data-theme="dark"] .feature-card h3,
+  html[data-theme="dark"] .flow-step h3,
+  html[data-theme="dark"] .nav-links a,
+  html[data-theme="dark"] .language-select,
+  html[data-theme="dark"] .ghost-btn {
+    color: #ffe3a0;
+  }
 </style>
 </head>
 <body>
@@ -826,6 +1048,7 @@
     </div>
 
     <div class="nav-actions">
+      <button class="ghost-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
       <select class="language-select" id="languageSelect" aria-label="Language">
         <option value="en">English</option>
         <option value="bn">বাংলা</option>
@@ -1035,6 +1258,29 @@
 </main>
 
 <script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("themeToggle");
+    function applyTheme(theme) {
+      var dark = theme === "dark";
+      if (dark) root.setAttribute("data-theme", "dark");
+      else root.removeAttribute("data-theme");
+      try { localStorage.setItem("qbTheme", theme); } catch (e) {}
+      if (btn) {
+        btn.textContent = dark ? "☀️" : "🌙";
+        btn.setAttribute("aria-pressed", String(dark));
+      }
+    }
+    var stored = "dark";
+    try { if (localStorage.getItem("qbTheme") === "light") stored = "light"; } catch (e) {}
+    applyTheme(stored);
+    if (btn) {
+      btn.addEventListener("click", function () {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+    }
+  })();
+
   const copy = {
     en: {
       brandSub: "Quran, Hadith and Prayer",

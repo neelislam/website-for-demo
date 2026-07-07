@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta http-equiv="refresh" content="0; url=login.html">
 <title>Alokito Quran</title>
+<script>
+  (function () {
+    try {
+      if (localStorage.getItem("qbTheme") !== "light") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  html[data-theme="dark"] { background: #100d06; color: #f5edd6; }
+</style>
 <script>window.location.replace("login.html");</script>
 </head>
 <body>
